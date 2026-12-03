@@ -1,0 +1,71 @@
+<div class="game-bg">
+    <div class="top-header">
+        <div>
+            <h2>👥 Eco Players Arena 🎮</h2>
+            <p>Manage your eco players like a game!</p>
+        </div>
+        <div class="player-stats">
+            <span>⭐ {{ xp }} XP</span>
+            <span>🪙 {{ coins }} Coins</span>
+        </div>
+    </div>
+
+    <!-- TOP STATS -->
+    <div class="stats-row">
+        <div class="stat-card">👥<h3>{{ counts.total }}</h3>
+            <p>Total Players</p>
+        </div>
+        <div class="stat-card green">✅<h3>{{ counts.active }}</h3>
+            <p>Active</p>
+        </div>
+        <div class="stat-card gold">👑<h3>{{ counts.vip }}</h3>
+            <p>VIP Players</p>
+        </div>
+        <div class="stat-card red">🚫<h3>{{ counts.blocked }}</h3>
+            <p>Blocked</p>
+        </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <input [(ngModel)]="searchText" placeholder="🔍 Search by Name, Email...">
+        <button (click)="selectedFilter='All'" [class.active]="selectedFilter==='All'">All</button>
+        <button (click)="selectedFilter='Active'" [class.active]="selectedFilter==='Active'">✅ Active</button>
+        <button (click)="selectedFilter='VIP'" [class.active]="selectedFilter==='VIP'">👑 VIP</button>
+        <button (click)="selectedFilter='New'" [class.active]="selectedFilter==='New'">🆕 New</button>
+        <button (click)="selectedFilter='Blocked'" [class.active]="selectedFilter==='Blocked'">🚫 Blocked</button>
+    </div>
+
+    <!-- USER CARDS -->
+    <div class="user-grid">
+        <div class="u-card" *ngFor="let u of filteredUsers" [style.borderColor]="u.color">
+            <span class="level-badge">LVL {{ u.level }}</span>
+            <div class="u-avatar">{{ u.emoji }}</div>
+            <h3>{{ u.name }}</h3>
+            <p class="email">{{ u.email }}</p>
+            <span class="role">{{ u.role }}</span>
+            <span class="badge">{{ u.badge }}</span>
+            <span class="status" [ngClass]="getStatusClass(u.status)">{{ u.status }}</span>
+
+            <div class="mini-stats">
+                <span>📦 {{ u.orders }} Orders</span>
+                <span>🌍 {{ u.ecoPoints }} Eco</span>
+            </div>
+
+            <p>⭐ XP: {{ u.xp }} / 1000</p>
+            <div class="bar">
+                <div class="xp-fill" [style.width.%]="u.xp / 10"></div>
+            </div>
+
+            <div class="actions">
+                <button class="reward" (click)="giveReward(u)">🎁 Reward</button>
+                <button class="vip" (click)="makeVip(u)" *ngIf="u.status !== 'VIP'">👑 VIP</button>
+                <button class="block" (click)="toggleBlock(u)">{{ u.status === 'Blocked' ? '✅ Unblock' : '🚫 Block'
+                    }}</button>
+                <button class="del" (click)="deleteUser(u.id)">🗑️</button>
+            </div>
+        </div>
+    </div>
+
+    <p *ngIf="filteredUsers.length === 0" class="no-data">😢 No users found!</p>
+</div>

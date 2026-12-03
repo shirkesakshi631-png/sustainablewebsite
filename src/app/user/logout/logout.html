@@ -1,0 +1,75 @@
+<div class="logout-page">
+
+
+    <div *ngIf="step === 1" class="card">
+
+        <div class="pet-box">
+            <div class="pet-emoji">{{ mood === 'sad' ? '🥺' : mood === 'cry' ? '😭' : mood === 'angry' ? '😤' : '😴' }}
+            </div>
+            <div class="pet-bubble">
+                {{ mood === 'sad' ? 'Please do not go...' : mood === 'cry' ? 'Nooo! I will miss you!' : mood === 'angry'
+                ? 'Okay go, but come back fast!' : 'Okay, I will sleep till you come back...' }}
+            </div>
+            <p class="pet-name">🐾 Eco - Your Cute Pet</p>
+        </div>
+
+        <h1>Are You Really Leaving? 🥺</h1>
+        <p class="subtitle">Eco will be very sad without you...</p>
+
+        <h3>Tap Eco's Mood:</h3>
+        <div class="mood-row">
+            <button *ngFor="let m of petMoods" (click)="selectMood(m.id)"
+                [class.active]="mood === m.id">{{m.emoji}}</button>
+        </div>
+
+        <h3>Why Are You Logging Out?</h3>
+        <div class="reason-list">
+            <button *ngFor="let r of funnyReasons" (click)="selectReason(r)"
+                [class.selected]="selectedReason === r">{{r}}</button>
+        </div>
+
+        <div class="btn-row">
+            <button class="stay-btn" (click)="stayLoggedIn()">❤️ No, I Will Stay!</button>
+            <button class="logout-btn" (click)="confirmLogout()">Yes, Logout 😢</button>
+        </div>
+
+        <p class="note">Your Eco Coins (1250 🪙) will be safe. We promise! 🤞</p>
+    </div>
+
+
+    <div *ngIf="step === 2" class="card center">
+        <div class="pet-emoji big">😭</div>
+        <h1>Logging You Out...</h1>
+        <p>Eco is crying...</p>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <p class="small">Saving your coins... Saving your wishlist... Saving your love... 💚</p>
+    </div>
+
+
+    <div *ngIf="step === 3" class="card center success-card">
+        <div class="pet-emoji big">👋🥺</div>
+        <h1>Bye Bye! See You Soon!</h1>
+        <p>You have been logged out successfully.</p>
+
+        <div class="goodbye-box">
+            <h3>💌 A Message From Eco:</h3>
+            <p>"Thank you for playing with me today!<br>Come back soon, I will wait for you here... 🐾💚"</p>
+        </div>
+
+        <div class="stats-row">
+            <div><b>12</b><span>Orders</span></div>
+            <div><b>1250</b><span>Coins Saved</span></div>
+            <div><b>LV 7</b><span>Level</span></div>
+        </div>
+
+        <div class="btn-row">
+            <button class="stay-btn" (click)="loginAgain()">Login Again 🔑</button>
+            <a routerLink="/browse-products" class="shop-btn">Continue As Guest 🛍️</a>
+        </div>
+
+        <p class="small">Tip: If you miss Eco, just login again! 😍</p>
+    </div>
+
+</div>

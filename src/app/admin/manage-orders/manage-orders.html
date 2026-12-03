@@ -1,0 +1,80 @@
+<div class="game-bg">
+    <div class="top-header">
+        <div>
+            <h2>📦 Order Quest Game 🎮</h2>
+            <p>Complete orders and earn rewards!</p>
+        </div>
+        <div class="player-stats">
+            <span>⭐ {{ xp }} XP</span>
+            <span>🪙 {{ coins }} Coins</span>
+        </div>
+    </div>
+
+
+    <div class="stats-row">
+        <div class="stat-card">📦<h3>{{ counts.total }}</h3>
+            <p>Total Orders</p>
+        </div>
+        <div class="stat-card">⏳<h3>{{ counts.pending }}</h3>
+            <p>Pending</p>
+        </div>
+        <div class="stat-card">🚚<h3>{{ counts.shipped }}</h3>
+            <p>On The Way</p>
+        </div>
+        <div class="stat-card">🏆<h3>{{ counts.delivered }}</h3>
+            <p>Delivered</p>
+        </div>
+    </div>
+
+
+    <div class="filters">
+        <input [(ngModel)]="searchText" placeholder="🔍 Search by Name, Order ID, Product...">
+        <button (click)="selectedStatus='All'" [class.active]="selectedStatus==='All'">All</button>
+        <button (click)="selectedStatus='New'" [class.active]="selectedStatus==='New'">🆕 New</button>
+        <button (click)="selectedStatus='Packing'" [class.active]="selectedStatus==='Packing'">📦 Packing</button>
+        <button (click)="selectedStatus='Shipped'" [class.active]="selectedStatus==='Shipped'">🚚 Shipped</button>
+        <button (click)="selectedStatus='Delivered'" [class.active]="selectedStatus==='Delivered'">🏆 Delivered</button>
+    </div>
+
+
+    <div class="order-list">
+        <div class="o-card" *ngFor="let o of filteredOrders">
+            <div class="o-top">
+                <span class="o-id">{{ o.id }}</span>
+                <span class="status" [ngClass]="getStatusClass(o.status)">{{ getStatusEmoji(o.status) }} {{ o.status
+                    }}</span>
+            </div>
+
+            <div class="o-body">
+                <div class="customer">{{ o.emoji }} <b>{{ o.customer }}</b><br><small>📅 {{ o.date }}</small></div>
+                <div class="product">
+                    <b>{{ o.product }}</b><br>
+                    <small>Qty: {{ o.qty }} | Total: ₹{{ o.total }}</small><br>
+                    <small class="eco">🌍 Eco {{ o.eco }}</small>
+                </div>
+            </div>
+
+
+            <div class="progress-track">
+                <span [class.done]="o.progress >= 10">🆕</span>
+                <span [class.done]="o.progress >= 35">📦</span>
+                <span [class.done]="o.progress >= 65">🚚</span>
+                <span [class.done]="o.progress >= 85">🛵</span>
+                <span [class.done]="o.progress >= 100">🏠</span>
+            </div>
+            <div class="bar">
+                <div class="fill" [style.width.%]="o.progress"></div>
+            </div>
+            <p class="progress-text">{{ o.progress }}% Completed</p>
+
+            <div class="actions">
+                <button class="next" (click)="nextLevel(o)" *ngIf="o.status !== 'Delivered'">⏭️ Next Level</button>
+                <button class="done-btn" *ngIf="o.status === 'Delivered'">✅ Completed</button>
+                <button class="view">👁️ View</button>
+                <button class="del" (click)="cancelOrder(o.id)">❌ Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <p *ngIf="filteredOrders.length === 0" class="no-data">😢 No orders found!</p>
+</div>

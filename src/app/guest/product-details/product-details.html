@@ -1,0 +1,63 @@
+<div class="details-page">
+    <div class="breadcrumb"><span routerLink="/">Home</span> / <span routerLink="/product-categories">Categories</span>
+        / <b>{{p.name}}</b></div>
+
+    <div class="main-card">
+        <div class="left">
+            <img [src]="p.image" (error)="onImgError($event)">
+            <div class="eco-badge">🌿 100% Eco-Friendly • Plastic Free</div>
+        </div>
+        <div class="right">
+            <span class="cat-tag">{{p.category}}</span>
+            <h1>{{p.name}}</h1>
+            <p class="rating">⭐ {{p.rating}} | {{p.reviews}} Reviews | 5000+ Bought</p>
+            <div class="price-row"><b>{{p.price}}</b><s>{{p.old}}</s><span class="off">You Save {{p.old}}</span></div>
+            <div class="info-box">
+                <h3>🌱 Made From?</h3>
+                <p>{{p.madeFrom}}</p>
+                <div class="chips"><span *ngFor="let m of p.materials">{{m}}</span></div>
+            </div>
+            <div class="qty-row"><span>Quantity:</span><button (click)="dec()">-</button><b>{{qty}}</b><button
+                    (click)="inc()">+</button></div>
+            <div class="btns"><button class="btn-add">Add To Cart 🛒</button><button class="btn-buy">Buy Now - Cash On
+                    Delivery</button></div>
+            <p class="delivery">🚚 Free Delivery In Satara | ⏰ 2 Days Delivery | ↩️ 7 Days Easy Return</p>
+        </div>
+    </div>
+
+    <div class="detail-grid">
+        <div class="detail-card green">
+            <h3>🛠️ How Is It Made?</h3>
+            <p>{{p.howMade}}</p>
+        </div>
+        <div class="detail-card orange">
+            <h3>💚 Why Is It Useful?</h3>
+            <p>{{p.whyUseful}}</p>
+        </div>
+        <div class="detail-card blue">
+            <h3>🌍 Benefit To Environment?</h3>
+            <p>{{p.ecoImpact}}</p>
+        </div>
+        <div class="detail-card pink">
+            <h3>📖 How To Use?</h3>
+            <p>{{p.usage}}</p>
+        </div>
+    </div>
+
+    <div class="benefits-box">
+        <h2>✨ Benefits - What Are The Benefits?</h2>
+        <div class="benefit-list"><span *ngFor="let b of p.benefits">✅ {{b}}</span></div>
+    </div>
+
+    <h2 class="more-title">More Products - Click To View Full Details 👇</h2>
+    <div class="more-grid">
+        <div class="more-card" *ngFor="let item of products; let i = index" (click)="selectProduct(i)"
+            [class.active]="i===selectedIndex">
+            <img [src]="item.image" (error)="onImgError($event)">
+            <h4>{{item.name}}</h4>
+            <p>⭐ {{item.rating}} • <b>{{item.price}}</b> <s>{{item.old}}</s></p>
+            <button [class.activeBtn]="i===selectedIndex">{{i===selectedIndex ? 'Viewing Now ✓' : 'View Details
+                →'}}</button>
+        </div>
+    </div>
+</div>

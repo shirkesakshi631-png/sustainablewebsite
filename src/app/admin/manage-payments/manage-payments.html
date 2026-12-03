@@ -1,0 +1,74 @@
+<div class="game-bg">
+    <div class="top-header">
+        <div>
+            <h2>💳 Payment Treasure Game 🎮</h2>
+            <p>Collect payments and grow your treasure!</p>
+        </div>
+        <div class="player-stats">
+            <span>⭐ {{ xp }} XP</span>
+            <span>🪙 {{ coins }} Coins</span>
+        </div>
+    </div>
+
+
+    <div class="stats-row">
+        <div class="stat-card gold">💰<h3>₹{{ totals.totalRevenue }}</h3>
+            <p>Total Collected</p>
+        </div>
+        <div class="stat-card yellow">⏳<h3>₹{{ totals.pending }}</h3>
+            <p>Pending</p>
+        </div>
+        <div class="stat-card red">❌<h3>{{ totals.failed }}</h3>
+            <p>Failed</p>
+        </div>
+        <div class="stat-card gray">↩️<h3>₹{{ totals.refunded }}</h3>
+            <p>Refunded</p>
+        </div>
+    </div>
+
+
+    <div class="filters">
+        <input [(ngModel)]="searchText" placeholder="🔍 Search by Name, Payment ID, Order ID...">
+        <button (click)="selectedStatus='All'" [class.active]="selectedStatus==='All'">All</button>
+        <button (click)="selectedStatus='Paid'" [class.active]="selectedStatus==='Paid'">✅ Paid</button>
+        <button (click)="selectedStatus='Pending'" [class.active]="selectedStatus==='Pending'">⏳ Pending</button>
+        <button (click)="selectedStatus='Failed'" [class.active]="selectedStatus==='Failed'">❌ Failed</button>
+        <button (click)="selectedStatus='Refunded'" [class.active]="selectedStatus==='Refunded'">↩️ Refunded</button>
+    </div>
+
+
+    <div class="pay-list">
+        <div class="p-card" *ngFor="let p of filteredPayments">
+            <div class="p-top">
+                <span class="p-id">{{ p.id }}</span>
+                <span class="status" [ngClass]="getStatusClass(p.status)">{{ getStatusEmoji(p.status) }} {{ p.status
+                    }}</span>
+            </div>
+
+            <div class="p-body">
+                <div class="customer">{{ p.emoji }} <b>{{ p.customer }}</b><br><small>Order: {{ p.orderId }} | 📅 {{
+                        p.date }}</small></div>
+                <div class="amount">
+                    <h3>₹{{ p.amount }}</h3>
+                    <span>{{ p.methodIcon }} {{ p.method }}</span>
+                </div>
+            </div>
+
+            <div class="eco-row">
+                <span>🌍 Eco {{ p.eco }}</span>
+                <div class="bar">
+                    <div class="eco" [style.width.%]="p.eco"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="collect" *ngIf="p.status === 'Pending'" (click)="markAsPaid(p)">💰 Collect</button>
+                <button class="retry" *ngIf="p.status === 'Failed'" (click)="retryPayment(p)">🔄 Retry</button>
+                <button class="refund" *ngIf="p.status === 'Paid'" (click)="refundPayment(p)">↩️ Refund</button>
+                <button class="view">👁️ Receipt</button>
+            </div>
+        </div>
+    </div>
+
+    <p *ngIf="filteredPayments.length === 0" class="no-data">😢 No payments found!</p>
+</div>

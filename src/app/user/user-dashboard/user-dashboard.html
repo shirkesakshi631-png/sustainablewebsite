@@ -1,0 +1,111 @@
+<div class="dashboard-wrap">
+
+    
+    <div class="welcome-card">
+        <div>
+            <span class="welcome-badge">🌿 Welcome Back!</span>
+            <h1>Hello, Eco Friends 👋</h1>
+            <p>Track your eco-friendly orders, explore new sustainable products and earn green points.</p>
+            <div class="welcome-btns">
+                <a routerLink="/user/browse-products" class="btn-green">Browse Products →</a>
+                <a routerLink="/user/track-order" class="btn-white">Track Order</a>
+            </div>
+        </div>
+        <div class="welcome-img">🌱</div>
+    </div>
+
+    
+    <div class="stats-row">
+        <div class="stat-card">
+            <span class="stat-icon green">📦</span>
+            <div>
+                <h3>12</h3>
+                <p>Total Orders</p>
+            </div>
+            <span class="stat-tag up">+2 this month</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon yellow">🚚</span>
+            <div>
+                <h3>2</h3>
+                <p>In Transit</p>
+            </div>
+            <span class="stat-tag">Arriving Soon</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon pink">❤️</span>
+            <div>
+                <h3>8</h3>
+                <p>Wishlist Items</p>
+            </div>
+            <span class="stat-tag">Saved for you</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon blue">🌿</span>
+            <div>
+                <h3>240</h3>
+                <p>Green Points</p>
+            </div>
+            <span class="stat-tag up">+40 points</span>
+        </div>
+    </div>
+
+    <div class="main-grid">
+        
+        <div class="card-box">
+            <div class="card-head">
+                <h3>Recent Orders</h3>
+                <a routerLink="/user/order-history" class="view-all">View All →</a>
+            </div>
+
+            <div class="order-item">
+                <span class="order-img">🧴</span>
+                <div class="order-info"><b>Bamboo Toothbrush Set</b><span>Order #ORD-1024 • 28 Nov 2026</span></div>
+                <span class="status delivered">Delivered</span>
+                <b>₹499</b>
+            </div>
+            <div class="order-item">
+                <span class="order-img">🛍️</span>
+                <div class="order-info"><b>Jute Shopping Bag</b><span>Order #ORD-1023 • 25 Nov 2026</span></div>
+                <span class="status transit">In Transit</span>
+                <b>₹349</b>
+            </div>
+            <div class="order-item">
+                <span class="order-img">🕯️</span>
+                <div class="order-info"><b>Soy Wax Candle</b><span>Order #ORD-1022 • 20 Nov 2026</span></div>
+                <span class="status delivered">Delivered</span>
+                <b>₹699</b>
+            </div>
+
+            <div class="order-actions">
+                <a routerLink="/user/track-order" class="mini-btn">Track Order</a>
+                <a routerLink="/user/order-history" class="mini-btn outline">Order History</a>
+            </div>
+        </div>
+
+        
+        <div class="side-col">
+            <div class="card-box">
+                <h3>Quick Actions</h3>
+                <div class="quick-grid">
+                    <a routerLink="/user/browse-products" class="quick-item"><span>🛍️</span>Browse<br>Products</a>
+                    <a routerLink="/user/add-to-cart" class="quick-item"><span>🛒</span>Add To<br>Cart</a>
+                    <a routerLink="/user/add-to-wishlist" class="quick-item"><span>❤️</span>My<br>Wishlist</a>
+                    <a routerLink="/user/place-order" class="quick-item"><span>📦</span>Place<br>Order</a>
+                    <a routerLink="/user/give-feedback" class="quick-item"><span>⭐</span>Give<br>Feedback</a>
+                    <a routerLink="/user/my-profile" class="quick-item"><span>👤</span>My<br>Profile</a>
+                </div>
+            </div>
+
+            <div class="card-box eco-box">
+                <h3>🌿 Your Eco Impact</h3>
+                <p>You saved <b>12 kg plastic</b> this year!</p>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <span class="progress-text">60% to next reward - ₹100 Off</span>
+                <a routerLink="/user/browse-products" class="btn-green small">Shop More Green →</a>
+            </div>
+        </div>
+    </div>
+</div>

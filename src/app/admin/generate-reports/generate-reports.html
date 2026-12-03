@@ -1,0 +1,82 @@
+<div class="game-bg">
+    <div class="top-header">
+        <div>
+            <h2>📊 Treasure Map Reports 🎮</h2>
+            <p>See where your treasure is growing!</p>
+        </div>
+        <div class="player-stats">
+            <span>⭐ {{ xp }} XP</span>
+            <span>🪙 {{ coins }} Coins</span>
+        </div>
+    </div>
+
+
+    <div class="filters">
+        <select [(ngModel)]="selectedPeriod">
+            <option>Today</option>
+            <option>This Week</option>
+            <option>This Month</option>
+            <option>Last Month</option>
+            <option>This Year</option>
+        </select>
+        <select [(ngModel)]="selectedType">
+            <option>Sales</option>
+            <option>Orders</option>
+            <option>Users</option>
+            <option>Products</option>
+        </select>
+        <button class="gen">✨ Generate Report</button>
+    </div>
+
+
+    <div class="stats-row">
+        <div class="stat-card gold">💰<h3>₹{{ totals.sales }}</h3>
+            <p>Total Sales - {{ selectedPeriod }}</p>
+        </div>
+        <div class="stat-card green">📦<h3>{{ totals.orders }}</h3>
+            <p>Total Orders</p>
+        </div>
+        <div class="stat-card blue">🧾<h3>₹{{ totals.avgOrder }}</h3>
+            <p>Average Order</p>
+        </div>
+        <div class="stat-card purple">👥<h3>{{ totals.users }}</h3>
+            <p>New Users</p>
+        </div>
+    </div>
+
+
+    <div class="chart-card">
+        <h3>📈 {{ selectedType }} Report - {{ selectedPeriod }} (Last 7 Days)</h3>
+        <div class="chart">
+            <div class="bar-box" *ngFor="let d of salesData">
+                <span class="bar-value">₹{{ d.sales }}</span>
+                <div class="bar" [style.height.px]="d.sales / totals.maxSales * 180">
+                    <span>🔥</span>
+                </div>
+                <span class="bar-label">{{ d.label }}</span>
+                <small>{{ d.orders }} orders</small>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="top-card">
+        <h3>🏆 Top Selling Products</h3>
+        <div class="product-row" *ngFor="let p of topProducts; let i = index">
+            <span class="rank">#{{ i + 1 }}</span>
+            <span class="p-emoji">{{ p.emoji }}</span>
+            <div class="p-info">
+                <b>{{ p.name }}</b>
+                <p>{{ p.sold }} sold | ₹{{ p.revenue }} revenue</p>
+            </div>
+            <span class="growth" [class.down]="p.growth.includes('-')">{{ p.growth }}</span>
+        </div>
+    </div>
+
+
+    <div class="download-row">
+        <button class="pdf" (click)="downloadReport('PDF')">📄 Download PDF</button>
+        <button class="excel" (click)="downloadReport('Excel')">📊 Download Excel</button>
+        <button class="print" (click)="printReport()">🖨️ Print</button>
+    </div>
+</div>

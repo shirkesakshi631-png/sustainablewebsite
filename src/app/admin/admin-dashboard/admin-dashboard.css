@@ -1,0 +1,137 @@
+.game-bg {
+    background: #e8f5e9;
+    padding: 20px;
+    border-radius: 20px;
+    font-family: 'Comic Sans MS', cursive;
+}
+
+.game-bg h2 {
+    color: #2e7d32;
+    margin: 0;
+}
+
+.plant-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 3px dashed #81c784;
+}
+
+.plant-emoji {
+    font-size: 80px;
+    text-align: center;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.plant-left {
+    text-align: center;
+}
+
+.plant-left button {
+    background: #4fc3f7;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    color: white;
+}
+
+.plant-left button:hover {
+    background: #0288d1;
+}
+
+.plant-right {
+    flex: 1;
+}
+
+.xp-bar {
+    background: #eee;
+    height: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 5px 0 15px 0;
+}
+
+.xp-fill {
+    background: #ffca28;
+    height: 100%;
+}
+
+.water-fill {
+    background: #4fc3f7;
+    height: 100%;
+}
+
+.stats-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: white;
+    flex: 1;
+    min-width: 150px;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon {
+    font-size: 35px;
+}
+
+.stat-card span {
+    background: #c8e6c9;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.quest-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.quest {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px dashed #ccc;
+    cursor: pointer;
+}
+
+.quest:hover {
+    background: #f1f8e9;
+}
+
+.done {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.hint {
+    font-size: 12px;
+    color: gray;
+}

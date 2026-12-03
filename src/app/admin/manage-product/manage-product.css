@@ -1,0 +1,188 @@
+.game-bg {
+    background: #f0fdf4;
+    padding: 20px;
+    border-radius: 20px;
+    font-family: 'Comic Sans MS', cursive;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.top-header h2 {
+    color: #166534;
+    margin: 0;
+}
+
+.player-stats span {
+    background: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-left: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+}
+
+.add-card {
+    background: white;
+    border: 3px dashed #86efac;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.add-card input,
+.add-card select {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.add-card button {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters input {
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    flex: 1;
+}
+
+.filters button {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #bbf7d0;
+    background: white;
+    cursor: pointer;
+}
+
+.filters button.active {
+    background: #22c55e;
+    color: white;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.p-card {
+    background: white;
+    border: 3px solid #ddd;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.p-card:hover {
+    transform: scale(1.03);
+    transition: 0.2s;
+}
+
+.rarity {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    color: white;
+    font-weight: bold;
+}
+
+.p-emoji {
+    font-size: 60px;
+}
+
+.cat {
+    color: gray;
+    font-size: 13px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #16a34a;
+}
+
+.co2 {
+    background: #dcfce7;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.bar {
+    background: #eee;
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.durability {
+    background: #f97316;
+    height: 100%;
+}
+
+.eco {
+    background: #22c55e;
+    height: 100%;
+}
+
+.actions {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.actions button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.boost {
+    background: #fef08a;
+}
+
+.edit {
+    background: #bae6fd;
+}
+
+.del {
+    background: #fecaca;
+}
+
+.no-data {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 20px;
+}

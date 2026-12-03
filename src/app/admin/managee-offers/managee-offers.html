@@ -1,0 +1,76 @@
+<div class="game-bg">
+    <div class="top-header">
+        <div>
+            <h2>🎁 Offer Loot Box Game 🎮</h2>
+            <p>Bigger Offer = More Premium Card!</p>
+        </div>
+        <div class="player-stats">
+            <span>⭐ {{ xp }} XP</span>
+            <span>🪙 {{ coins }} Coins</span>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card diamond-card">💎<h3>{{ counts.diamond }}</h3>
+            <p>Diamond Offers</p>
+        </div>
+        <div class="stat-card gold-card">🥇<h3>{{ counts.gold }}</h3>
+            <p>Gold Offers</p>
+        </div>
+        <div class="stat-card silver-card">🥈<h3>{{ counts.silver }}</h3>
+            <p>Silver Offers</p>
+        </div>
+        <div class="stat-card green">✅<h3>{{ counts.active }}</h3>
+            <p>Active</p>
+        </div>
+    </div>
+
+    <div class="add-card">
+        <h3>✨ Create New Offer</h3>
+        <input [(ngModel)]="newOffer.title" placeholder="Offer Title - ex. Diwali Blast">
+        <input [(ngModel)]="newOffer.code" placeholder="Code - ex. DIWALI20">
+        <input type="number" [(ngModel)]="newOffer.discount" placeholder="Discount">
+        <select [(ngModel)]="newOffer.type">
+            <option>Percentage</option>
+            <option>Flat</option>
+        </select>
+        <input type="number" [(ngModel)]="newOffer.minOrder" placeholder="Min Order ₹">
+        <button (click)="addOffer()">+ Create Offer</button>
+    </div>
+
+    <div class="filters">
+        <input [(ngModel)]="searchText" placeholder="🔍 Search Offer / Code...">
+        <button (click)="selectedFilter='All'" [class.active]="selectedFilter==='All'">All</button>
+        <button (click)="selectedFilter='DIAMOND'" [class.active]="selectedFilter==='DIAMOND'">💎 Diamond</button>
+        <button (click)="selectedFilter='GOLD'" [class.active]="selectedFilter==='GOLD'">🥇 Gold</button>
+        <button (click)="selectedFilter='SILVER'" [class.active]="selectedFilter==='SILVER'">🥈 Silver</button>
+        <button (click)="selectedFilter='Active'" [class.active]="selectedFilter==='Active'">✅ Active</button>
+    </div>
+
+    <div class="offer-grid">
+        <div class="o-card" *ngFor="let o of filteredOffers" [ngClass]="getTier(o)"
+            [class.expired]="o.status === 'Expired'">
+            <span class="tier-badge">{{ getTierName(o) }}</span>
+            <span class="status" [class.active]="o.status==='Active'" [class.paused]="o.status==='Paused'"
+                [class.expired]="o.status==='Expired'">{{ o.status }}</span>
+
+            <div class="o-emoji">{{ o.emoji }}</div>
+            <h3>{{ o.title }}</h3>
+            <div class="coupon" (click)="copyCode(o.code)">{{ o.code }} 📋</div>
+            <h2 class="discount">{{ o.type === 'Percentage' ? o.discount + '% OFF' : '₹' + o.discount + ' OFF' }}</h2>
+            <p class="min">Min Order: ₹{{ o.minOrder }} | Expires: {{ o.expiry }}</p>
+            <p>🔥 Used: {{ o.used }} / {{ o.limit }}</p>
+            <div class="bar">
+                <div class="used-fill" [style.width.%]="o.used / o.limit * 100"></div>
+            </div>
+
+            <div class="actions">
+                <button class="toggle" (click)="toggleOffer(o)">{{ o.status === 'Active' ? '⏸️ Pause' : '▶️ Activate'
+                    }}</button>
+                <button class="copy" (click)="copyCode(o.code)">📋 Copy</button>
+                <button class="del" (click)="deleteOffer(o.id)">🗑️</button>
+            </div>
+        </div>
+    </div>
+    <p *ngIf="filteredOffers.length === 0" class="no-data">😢 No offers found!</p>
+</div>

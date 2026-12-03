@@ -1,0 +1,230 @@
+.game-bg {
+    background: #f0fdf4;
+    padding: 20px;
+    border-radius: 20px;
+    font-family: 'Comic Sans MS', cursive;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.top-header h2 {
+    color: #166534;
+    margin: 0;
+}
+
+.player-stats span {
+    background: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-left: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+}
+
+.stats-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: white;
+    flex: 1;
+    min-width: 140px;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    font-size: 22px;
+}
+
+.stat-card h3 {
+    margin: 5px 0 0 0;
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 13px;
+    color: gray;
+}
+
+.stat-card.gold {
+    border-top: 5px solid #ffd700;
+}
+
+.stat-card.yellow {
+    border-top: 5px solid #facc15;
+}
+
+.stat-card.red {
+    border-top: 5px solid #ef4444;
+}
+
+.stat-card.gray {
+    border-top: 5px solid #9ca3af;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters input {
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    flex: 1;
+    min-width: 200px;
+}
+
+.filters button {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid #bbf7d0;
+    background: white;
+    cursor: pointer;
+}
+
+.filters button.active {
+    background: #22c55e;
+    color: white;
+}
+
+.pay-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.p-card {
+    background: white;
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid #ffd700;
+}
+
+.p-top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.p-id {
+    font-weight: bold;
+}
+
+.status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status.paid {
+    background: #bbf7d0;
+}
+
+.status.pending {
+    background: #fef08a;
+}
+
+.status.failed {
+    background: #fecaca;
+}
+
+.status.refunded {
+    background: #e5e7eb;
+}
+
+.p-body {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    gap: 10px;
+}
+
+.customer {
+    font-size: 18px;
+}
+
+.amount {
+    text-align: right;
+}
+
+.amount h3 {
+    margin: 0;
+    color: #16a34a;
+}
+
+.amount span {
+    font-size: 13px;
+    color: gray;
+}
+
+.eco-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.bar {
+    background: #eee;
+    height: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex: 1;
+}
+
+.eco {
+    background: #22c55e;
+    height: 100%;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.actions button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.collect {
+    background: #22c55e;
+    color: white;
+    font-weight: bold;
+}
+
+.retry {
+    background: #facc15;
+    font-weight: bold;
+}
+
+.refund {
+    background: #e5e7eb;
+}
+
+.view {
+    background: #bae6fd;
+}
+
+.no-data {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 20px;
+}

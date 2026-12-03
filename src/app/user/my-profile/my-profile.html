@@ -1,0 +1,135 @@
+<div class="profile-page">
+
+
+    <div class="game-header">
+        <div class="player-left">
+            <div class="avatar-box" (click)="showAvatarPicker = !showAvatarPicker">
+                <span class="avatar">{{selectedAvatar}}</span>
+                <span class="edit-avatar">✏️</span>
+                <span class="level-badge">LV {{user.level}}</span>
+            </div>
+            <div class="player-info">
+                <h1>{{user.name}} <span class="verified">✓</span></h1>
+                <p class="rank">🏆 {{user.rank}} • Joined {{user.joined}}</p>
+                <p class="location">📍 {{user.city}} • {{user.phone}}</p>
+            </div>
+        </div>
+        <button class="edit-btn" (click)="isEditing = !isEditing">{{ isEditing ? 'Cancel' : '✏️ Edit Profile'
+            }}</button>
+    </div>
+
+
+    <div *ngIf="showAvatarPicker" class="avatar-picker">
+        <p>Choose Your Game Avatar:</p>
+        <div class="avatar-list">
+            <span *ngFor="let a of avatars" (click)="pickAvatar(a)" [class.selected]="selectedAvatar === a">{{a}}</span>
+        </div>
+    </div>
+
+
+    <div class="xp-card">
+        <div class="xp-top">
+            <span>🔥 LEVEL {{user.level}} - {{user.rank}}</span>
+            <span>{{user.xp}} / {{user.maxXp}} XP</span>
+        </div>
+        <div class="xp-bar">
+            <div class="xp-fill" [style.width.%]="xpPercent"></div>
+        </div>
+        <p class="xp-next">{{user.maxXp - user.xp}} XP more to reach Level {{user.level + 1}} - Eco Legend! 👑</p>
+    </div>
+
+
+    <div class="stats-grid">
+        <div class="stat-box"><span>🪙</span><b>{{user.coins}}</b>
+            <p>Eco Coins</p>
+        </div>
+        <div class="stat-box"><span>📦</span><b>{{user.orders}}</b>
+            <p>Orders</p>
+        </div>
+        <div class="stat-box"><span>❤️</span><b>{{user.wishlist}}</b>
+            <p>Wishlist</p>
+        </div>
+        <div class="stat-box"><span>⭐</span><b>{{user.reviews}}</b>
+            <p>Reviews</p>
+        </div>
+    </div>
+
+    <div class="profile-layout">
+
+
+        <div class="left-col">
+
+
+            <div class="card" *ngIf="isEditing">
+                <h2>✏️ Edit Your Player Details</h2>
+                <label>Full Name</label>
+                <input [(ngModel)]="user.name">
+                <label>Email</label>
+                <input [(ngModel)]="user.email">
+                <label>Phone</label>
+                <input [(ngModel)]="user.phone">
+                <label>City</label>
+                <input [(ngModel)]="user.city">
+                <label>Address</label>
+                <textarea [(ngModel)]="user.address" rows="2"></textarea>
+                <button class="save-btn" (click)="saveProfile()">Save Profile +50 XP 🎉</button>
+            </div>
+
+
+            <div class="card">
+                <h2>🏅 Your Badges - {{badges.length}} Badges</h2>
+                <div class="badge-grid">
+                    <div class="badge" *ngFor="let b of badges" [class.locked]="!b.unlocked">
+                        <span class="badge-icon">{{b.unlocked ? b.icon : '🔒'}}</span>
+                        <b>{{b.title}}</b>
+                        <span>{{b.unlocked ? b.desc : 'Locked - Keep Playing!'}}</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="card">
+                <h2>🌍 Your Eco Impact</h2>
+                <div class="achievement" *ngFor="let a of achievements">
+                    <span class="ach-icon">{{a.icon}}</span>
+                    <div class="ach-info">
+                        <b>{{a.text}}</b>
+                        <div class="ach-bar">
+                            <div class="ach-fill" [style.width.%]="a.progress"></div>
+                        </div>
+                    </div>
+                    <b>{{a.progress}}%</b>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="right-col">
+
+            <div class="card menu-card">
+                <h2>🎮 Game Menu</h2>
+                <a *ngFor="let m of menuItems" [routerLink]="m.link" class="menu-item">
+                    <span class="menu-icon">{{m.icon}}</span>
+                    <div><b>{{m.title}}</b><span>{{m.desc}}</span></div>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+
+            <div class="card info-card" *ngIf="!isEditing">
+                <h2>👤 Player Info</h2>
+                <p><b>Name:</b> {{user.name}}</p>
+                <p><b>Email:</b> {{user.email}}</p>
+                <p><b>Phone:</b> +91 {{user.phone}}</p>
+                <p><b>City:</b> {{user.city}} - {{user.pincode}}</p>
+                <p><b>Address:</b> {{user.address}}</p>
+            </div>
+
+            <button class="logout-btn" (click)="logout()">🚪 Logout</button>
+            <p class="version">EcoShop App v1.0 • Made With 💚 In Satara</p>
+
+        </div>
+
+    </div>
+
+</div>

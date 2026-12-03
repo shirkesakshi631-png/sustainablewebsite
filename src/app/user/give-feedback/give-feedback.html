@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Give Feedback - Sustainable</title>
+    <link rel="stylesheet" href="feedback.css" />
+</head>
+
+<body>
+
+    <!-- TOP NAVBAR -->
+    <div class="topbar">
+        <p>Free Delivery on orders above ₹499 • 100% Plastic Free • COD Available</p>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">🌿 Sustainable <br><span>Products Store</span></div>
+        <div class="links">
+            <a href="#">Dashboard</a>
+            <a href="#">My Profile</a>
+            <a href="#">Browse Products</a>
+            <a href="#">Add To Cart</a>
+            <a href="#">Wishlist</a>
+            <a href="#">My Orders</a>
+            <a href="#" class="active">Give Feedback</a>
+            <a href="#">My Profile</a>
+        </div>
+        <button class="login-btn">Log Out</button>
+    </nav>
+
+    <!-- FEEDBACK CARD -->
+    <div class="container">
+        <button class="back-btn">← Back</button>
+
+        <div class="feedback-card">
+            <h1>Give Feedback</h1>
+            <p class="subtitle">Be honest. We can handle it. Maybe.</p>
+
+            <h3>1. How's Your Order?</h3>
+            <p class="small">Quick Tap - Tap All That Apply</p>
+
+            <div class="tags" id="tags">
+                <button type="button" class="tag">Fast Delivery</button>
+                <button type="button" class="tag">Good Packaging</button>
+                <button type="button" class="tag">Nice Quality</button>
+                <button type="button" class="tag">Rider Was Nice</button>
+                <button type="button" class="tag">Too Slow</button>
+                <button type="button" class="tag">Price High</button>
+                <button type="button" class="tag">App is Cool</button>
+            </div>
+
+            <h3>2. What's Your Mood Right Now?</h3>
+            <div class="moods" id="moods">
+                <button type="button" class="mood" data-mood="Angry"><span>😡</span><b>Angry</b><small>I will break my
+                        phone</small></button>
+                <button type="button" class="mood" data-mood="Meh"><span>😐</span><b>Meh</b><small>Okay, I guess.
+                        Meh</small></button>
+                <button type="button" class="mood" data-mood="Happy"><span>😊</span><b>Happy</b><small>Good, I liked
+                        it</small></button>
+                <button type="button" class="mood" data-mood="Loved It"><span>😍</span><b>Loved It</b><small>I want to
+                        marry this app</small></button>
+                <button type="button" class="mood" data-mood="Mind Blown"><span>🤯</span><b>Mind
+                        Blown</b><small>Woah!</small></button>
+            </div>
+
+            <h3>Next - Write Something →</h3>
+            <textarea id="message" placeholder="Tell us more... What did you love? What should we fix?"></textarea>
+
+            <button id="submitBtn" class="submit-btn">Submit Feedback →</button>
+            <p id="msg" class="msg"></p>
+        </div>
+
+        <!-- GREEN FAMILY BOX -->
+        <div class="green-box">
+            <div>
+                <h2>Join Our Green Family</h2>
+                <p>Get new products, offers & green tips every Sunday. Only 1 mail.</p>
+            </div>
+            <div class="join">
+                <input type="email" placeholder="Enter your email address" />
+                <button>Join →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="feedback.js"></script>
+</body>
+
+</html>

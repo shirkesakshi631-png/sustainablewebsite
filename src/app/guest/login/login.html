@@ -1,0 +1,78 @@
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <!-- LEFT - BRANDING PANEL -->
+        <div class="left-panel">
+            <div class="logo">✦ MEGA<span>MART</span></div>
+            <h2>Welcome Back!<br>We Missed You.</h2>
+            <p>Login to your account and continue shopping. Your cart, wishlist and exclusive offers are waiting for
+                you.</p>
+
+            <div class="features">
+                <div class="feature"><span class="icon">🚀</span>
+                    <div><b>Fast Delivery</b><small>Same day delivery in your city</small></div>
+                </div>
+                <div class="feature"><span class="icon">🛡️</span>
+                    <div><b>100% Secure</b><small>Your data is fully protected</small></div>
+                </div>
+                <div class="feature"><span class="icon">💰</span>
+                    <div><b>Best Offers</b><small>Daily deals up to 70% off</small></div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div><b>50K+</b><small>Happy Users</small></div>
+                <div><b>10K+</b><small>Products</small></div>
+                <div><b>4.9 ★</b><small>Rating</small></div>
+            </div>
+        </div>
+
+        <!-- RIGHT - FORM PANEL -->
+        <div class="right-panel">
+            <div class="top-badge">👋 Welcome Back!</div>
+            <h3>Login to your Account</h3>
+            <p class="sub">Good to see you again! Let's start shopping.</p>
+
+            <div *ngIf="errorMsg" class="alert error">⚠️ {{ errorMsg }}</div>
+            <div *ngIf="successMsg" class="alert success">✅ {{ successMsg }}</div>
+
+            <form (ngSubmit)="onLogin()">
+
+                <label>Email Address *</label>
+                <div class="input-box">
+                    <span>📧</span>
+                    <input type="email" [(ngModel)]="email" name="email" placeholder="e.g. you@email.com" required>
+                </div>
+
+                <label>Password *</label>
+                <div class="input-box">
+                    <span>🔒</span>
+                    <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password"
+                        placeholder="Enter your password" required>
+                    <span class="eye" (click)="showPassword = !showPassword">{{ showPassword ? '🙈' : '👁️' }}</span>
+                </div>
+
+                <div class="row">
+                    <label class="remember">
+                        <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe"> Remember me
+                    </label>
+                    <a routerLink="/forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" [disabled]="isLoading" class="login-btn">
+                    {{ isLoading ? 'Logging in... ⏳' : 'LOGIN →' }}
+                </button>
+
+            </form>
+
+            <div class="divider"><span>OR</span></div>
+            <button type="button" class="google-btn">🔍 Continue with Google</button>
+            <p class="signup-text">Don't have an account? <a routerLink="/registration">Create Account</a></p>
+
+            <div class="demo-box">
+                <b>Demo Login:</b> Use any account you created in Registration.
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,302 @@
+.game-bg {
+    background: #0f172a;
+    padding: 20px;
+    border-radius: 20px;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.top-header h2 {
+    color: white;
+    margin: 0;
+}
+
+.player-stats span {
+    background: white;
+    color: black;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-left: 8px;
+    font-weight: bold;
+}
+
+.stats-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: white;
+    color: black;
+    flex: 1;
+    min-width: 130px;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 22px;
+}
+
+.stat-card h3 {
+    margin: 5px 0 0 0;
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 13px;
+    color: gray;
+}
+
+.stat-card.diamond-card {
+    border-top: 6px solid #22d3ee;
+}
+
+.stat-card.gold-card {
+    border-top: 6px solid #ffd700;
+}
+
+.stat-card.silver-card {
+    border-top: 6px solid #c0c0c0;
+}
+
+.stat-card.green {
+    border-top: 6px solid #22c55e;
+}
+
+.add-card {
+    background: white;
+    color: black;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.add-card input,
+.add-card select {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.add-card button {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters input {
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    flex: 1;
+    min-width: 200px;
+}
+
+.filters button {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid #555;
+    background: white;
+    cursor: pointer;
+}
+
+.filters button.active {
+    background: #22c55e;
+    color: white;
+}
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.o-card {
+    border-radius: 20px;
+    padding: 20px 15px 15px 15px;
+    text-align: center;
+    position: relative;
+    color: #111;
+    transition: 0.2s;
+    border: 3px solid transparent;
+}
+
+.o-card:hover {
+    transform: scale(1.05) rotate(-1deg);
+}
+
+/* 💎 DIAMOND - Blue Shine */
+.o-card.diamond {
+    background: linear-gradient(135deg, #e0f2fe, #ffffff, #a5f3fc, #67e8f9);
+    border-color: #22d3ee;
+    box-shadow: 0 0 25px #22d3ee, 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.o-card.diamond .tier-badge {
+    background: #06b6d4;
+    color: white;
+    box-shadow: 0 0 15px #22d3ee;
+}
+
+/* 🥇 GOLD - Golden Shine */
+.o-card.gold {
+    background: linear-gradient(135deg, #fef9c3, #fde047, #facc15, #fff7ad);
+    border-color: #ffd700;
+    box-shadow: 0 0 25px #ffd700, 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.o-card.gold .tier-badge {
+    background: #eab308;
+    color: white;
+    box-shadow: 0 0 15px #ffd700;
+}
+
+/* 🥈 SILVER - Silver Shine */
+.o-card.silver {
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0, #cbd5e1, #f1f5f9);
+    border-color: #c0c0c0;
+    box-shadow: 0 0 15px #94a3b8, 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.o-card.silver .tier-badge {
+    background: #64748b;
+    color: white;
+}
+
+.o-card.expired {
+    opacity: 0.55;
+    filter: grayscale(1);
+}
+
+.tier-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status {
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    background: white;
+}
+
+.status.active {
+    background: #bbf7d0;
+}
+
+.status.paused {
+    background: #fef08a;
+}
+
+.status.expired {
+    background: #e5e7eb;
+}
+
+.o-emoji {
+    font-size: 55px;
+    margin-top: 15px;
+}
+
+.coupon {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px dashed #111;
+    padding: 8px;
+    border-radius: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin: 10px 0;
+}
+
+.discount {
+    color: #111;
+    margin: 5px 0;
+    font-size: 28px;
+}
+
+.min {
+    color: #444;
+    font-size: 13px;
+}
+
+.bar {
+    background: rgba(0, 0, 0, 0.1);
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.used-fill {
+    background: #111;
+    height: 100%;
+}
+
+.actions {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.toggle {
+    background: #111;
+    color: white;
+}
+
+.copy {
+    background: white;
+}
+
+.del {
+    background: #fecaca;
+}
+
+.no-data {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 20px;
+    color: white;
+}

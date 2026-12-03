@@ -1,0 +1,74 @@
+<div class="game-bg">
+    <div class="top-header">
+        <div>
+            <h2>🎒 Inventory Backpack Game 🎮</h2>
+            <p>Keep your backpack full, never let it go empty!</p>
+        </div>
+        <div class="player-stats">
+            <span>⭐ {{ xp }} XP</span>
+            <span>🪙 {{ coins }} Coins</span>
+        </div>
+    </div>
+
+
+    <div class="stats-row">
+        <div class="stat-card">📦<h3>{{ counts.totalItems }}</h3>
+            <p>Total Stock</p>
+        </div>
+        <div class="stat-card gold">💰<h3>₹{{ counts.totalValue }}</h3>
+            <p>Stock Value</p>
+        </div>
+        <div class="stat-card orange">⚠️<h3>{{ counts.low }}</h3>
+            <p>Low Stock</p>
+        </div>
+        <div class="stat-card red">🚨<h3>{{ counts.out }}</h3>
+            <p>Out of Stock</p>
+        </div>
+    </div>
+
+
+    <div class="filters">
+        <input [(ngModel)]="searchText" placeholder="🔍 Search Product...">
+        <button (click)="selectedFilter='All'" [class.active]="selectedFilter==='All'">All</button>
+        <button (click)="selectedFilter='Low'" [class.active]="selectedFilter==='Low'">⚠️ Low Stock</button>
+        <button (click)="selectedFilter='Full'" [class.active]="selectedFilter==='Full'">🟢 Full</button>
+        <button (click)="selectedFilter='Out of Stock'" [class.active]="selectedFilter==='Out of Stock'">⚫ Out</button>
+    </div>
+
+
+    <div class="inv-list">
+        <div class="i-card" *ngFor="let item of filteredInventory">
+            <div class="i-top">
+                <span class="i-name">{{ item.emoji }} {{ item.name }}</span>
+                <span class="status" [ngClass]="getStatusClass(item.status)">{{ getStatusEmoji(item.status) }} {{
+                    item.status }}</span>
+            </div>
+
+            <div class="i-body">
+                <div>
+                    <p>{{ item.category }} | ₹{{ item.price }} | 🌍 Eco {{ item.eco }}</p>
+                    <h3>Stock: {{ item.stock }} / {{ item.maxStock }}</h3>
+                </div>
+                <div class="stock-controls">
+                    <button (click)="removeStock(item)">➖</button>
+                    <b>{{ item.stock }}</b>
+                    <button (click)="addStock(item)">➕</button>
+                </div>
+            </div>
+
+
+            <div class="bar">
+                <div class="fill" [style.width.%]="item.stock / item.maxStock * 100"
+                    [ngClass]="getStatusClass(item.status)"></div>
+            </div>
+            <p class="bar-text">{{ (item.stock / item.maxStock * 100) | number:'1.0-0' }}% Full</p>
+
+            <div class="actions">
+                <button class="restock" (click)="restock(item)">📦 Restock +20</button>
+                <button class="view">👁️ Details</button>
+            </div>
+        </div>
+    </div>
+
+    <p *ngIf="filteredInventory.length === 0" class="no-data">😢 No items found!</p>
+</div>

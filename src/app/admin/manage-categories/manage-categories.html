@@ -1,0 +1,61 @@
+<div class="game-bg">
+  <div class="top-header">
+    <div>
+      <h2>🗂️ Eco Category World 🎮</h2>
+      <p>Unlock new categories and level them up!</p>
+    </div>
+    <div class="player-stats">
+      <span>⭐ {{ xp }} XP</span>
+      <span>🪙 {{ coins }} Coins</span>
+    </div>
+  </div>
+
+  <!-- ADD NEW CATEGORY -->
+  <div class="add-card">
+    <h3>✨ Create New Category</h3>
+    <select [(ngModel)]="newCategory.emoji">
+      <option *ngFor="let e of emojis" [value]="e">{{ e }}</option>
+    </select>
+    <input [(ngModel)]="newCategory.name" placeholder="Category Name - ex. Toys">
+    <input [(ngModel)]="newCategory.desc" placeholder="Description - ex. Wooden Toys">
+    <button (click)="addCategory()">+ Create</button>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="filters">
+    <input [(ngModel)]="searchText" placeholder="🔍 Search Category...">
+    <span class="count">Total: {{ filteredCategories.length }} Categories</span>
+  </div>
+
+  <!-- CATEGORY CARDS -->
+  <div class="cat-grid">
+    <div class="c-card" *ngFor="let c of filteredCategories" [style.borderColor]="c.color" [class.locked]="!c.unlocked">
+      <span class="level-badge">LVL {{ c.level }}</span>
+      <div class="c-emoji">{{ c.unlocked ? c.emoji : '🔒' }}</div>
+      <h3>{{ c.name }}</h3>
+      <p class="desc">{{ c.desc }}</p>
+
+      <div class="mini-stats">
+        <span>📦 {{ c.products }} Products</span>
+        <span>🌍 {{ c.eco }} Eco</span>
+      </div>
+
+      <p>⭐ Level Progress: {{ c.level }}/10</p>
+      <div class="bar"><div class="level-fill" [style.width.%]="c.level * 10" [style.background]="c.color"></div></div>
+
+      <p>♻️ Eco Score: {{ c.eco }}/100</p>
+      <div class="bar"><div class="eco" [style.width.%]="c.eco"></div></div>
+
+      <div class="actions">
+        <button class="up" (click)="levelUp(c)">⚡ Level Up</button>
+        <button class="edit">✏️ Edit</button>
+        <button class="lock" (click)="toggleLock(c)">{{ c.unlocked ? '🔓' : '🔒' }}</button>
+        <button class="del" (click)="deleteCategory(c.id)">🗑️</button>
+      </div>
+
+      <p *ngIf="!c.unlocked" class="locked-text">🔒 Locked - Click lock to unlock</p>
+    </div>
+  </div>
+
+  <p *ngIf="filteredCategories.length === 0" class="no-data">😢 No categories found!</p>
+</div>

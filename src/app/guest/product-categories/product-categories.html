@@ -1,0 +1,49 @@
+<div class="cat-page">
+
+  <div class="hero">
+    <span class="badge">🌱 100% Sustainable • Plastic Free • Made In Satara</span>
+    <h1>Shop Green,<br><span class="gradient-text">Live Clean.</span></h1>
+    <p class="hero-sub">Your Daily Needs, Now <b>Eco-Friendly</b> & <b>Affordable</b> - Direct From Nature To Your Home.
+    </p>
+    <div class="hero-stats">
+      <div><b>30+</b><span>Eco Products</span></div>
+      <div><b>8</b><span>Categories</span></div>
+      <div><b>4.9 ⭐</b><span>5000+ Reviews</span></div>
+    </div>
+    <div class="hero-tags"><span>🚫 No Plastic</span><span>🌿 No Chemicals</span><span>🚚 Fast Delivery</span></div>
+  </div>
+
+  <div class="category-block" *ngFor="let cat of categories">
+    <div class="cat-header" [style.background]="cat.color">
+      <div class="cat-left">
+        <span class="cat-icon">{{cat.icon}}</span>
+        <div>
+          <h2>{{cat.name}}</h2>
+          <p>{{cat.desc}}</p>
+        </div>
+      </div>
+      <button class="view-all" routerLink="/search-products">View All {{cat.name}} →</button>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let p of cat.products">
+        <img [src]="p.image" (error)="onImgError($event)">
+        <div class="p-info">
+          <h3>{{p.name}}</h3>
+          <p>⭐ {{p.rating}} • 500+ Bought</p>
+          <div class="price-row"><b>{{p.price}}</b><s>{{p.old}}</s></div>
+          <div class="btns">
+            <button class="btn-view" routerLink="/product-details">View</button>
+            <button class="btn-add">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+      <div class="more-card" [style.background]="cat.color" routerLink="/search-products">
+        <span class="more-icon">{{cat.icon}}</span>
+        <h3>See All {{cat.name}}</h3>
+        <p>50+ More Products</p>
+        <button>Explore →</button>
+      </div>
+    </div>
+  </div>
+</div>

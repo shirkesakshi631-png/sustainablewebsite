@@ -1,0 +1,75 @@
+<div class="game-page">
+
+
+    <div class="game-header">
+        <div>
+            <a routerLink="/my-orders" class="back">← Back To Orders</a>
+            <h1>🎮 ORDER TRACK <span class="live">● LIVE</span></h1>
+            <p>Order ID: <b>{{orderId}}</b> • Rider: <b>Omkar 🔥</b> • ETA: <b>15 Min</b></p>
+        </div>
+        <div class="player-card">
+            <div class="avatar">😎</div>
+            <div><b>PLAYER: YOU</b><span>Rank: Eco Warrior</span></div>
+            <div class="xp-badge">⭐ {{xp}} XP</div>
+        </div>
+    </div>
+
+
+    <div class="xp-bar-box">
+        <div class="xp-top">
+            <span>🔥 LEVEL {{level}} / 4</span>
+            <span>{{progress}}% Complete</span>
+        </div>
+        <div class="xp-bar">
+            <div class="xp-fill" [style.width.%]="progress"></div>
+        </div>
+        <p class="status-text">{{statusText}}</p>
+    </div>
+
+
+    <div class="map-box">
+        <div class="map-label">🗺️ LIVE MAP - SATARA</div>
+        <div class="road">
+            <div class="truck" [style.left.%]="truckPos">🚚</div>
+            <div class="point start">🏭<span>Warehouse</span></div>
+            <div class="point mid">📍<span>Satara City</span></div>
+            <div class="point end">🏠<span>Your Home</span></div>
+        </div>
+        <div class="map-footer">
+            <span>📍 Rider Location: Powai Naka, Satara</span>
+            <span>⏱️ Arriving in 15 min</span>
+        </div>
+    </div>
+
+
+    <div class="missions">
+        <h2>🎯 MISSIONS</h2>
+        <div class="mission" *ngFor="let l of levels; let i = index" [class.done]="l.done">
+            <div class="m-icon">{{l.done ? '✅' : l.icon}}</div>
+            <div class="m-info">
+                <b>Level {{i + 1}}: {{l.title}}</b>
+                <span>{{l.desc}}</span>
+            </div>
+            <span class="m-reward">{{l.done ? '+XP Earned 🎉' : '🔒 Locked'}}</span>
+        </div>
+    </div>
+
+
+    <div *ngIf="isDelivered" class="winner">
+        <div class="trophy">🏆</div>
+        <h2>WINNER WINNER! 🎉</h2>
+        <p>Tula 500 XP + 50 Eco Coins milale!</p>
+        <div class="win-btns">
+            <button (click)="replay()">🔄 Play Again</button>
+            <a routerLink="/browse-products">🛍️ Shop Again</a>
+        </div>
+    </div>
+
+
+    <div class="controls" *ngIf="!isDelivered">
+        <button class="ctrl">📞 Call Rider</button>
+        <button class="ctrl">💬 Chat</button>
+        <button class="ctrl danger">❌ Cancel Order</button>
+    </div>
+
+</div>

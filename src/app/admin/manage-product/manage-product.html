@@ -1,0 +1,69 @@
+<div class="game-bg">
+    <div class="top-header">
+        <div>
+            <h2>♻️ Eco Product Inventory Game 🎮</h2>
+            <p>Manage your sustainable products like a game!</p>
+        </div>
+        <div class="player-stats">
+            <span>⭐ {{ xp }} XP</span>
+            <span>🪙 {{ coins }} Coins</span>
+        </div>
+    </div>
+
+
+    <div class="add-card">
+        <h3>✨ Add New Eco Product</h3>
+        <input [(ngModel)]="newProduct.name" placeholder="Product Name - ex. Steel Bottle">
+        <input type="number" [(ngModel)]="newProduct.price" placeholder="Price ₹">
+        <select [(ngModel)]="newProduct.category">
+            <option>Bottle</option>
+            <option>Bag</option>
+            <option>Daily Use</option>
+            <option>Kitchen</option>
+        </select>
+        <label>Eco Score: {{ newProduct.eco }} 🌍</label>
+        <input type="range" min="0" max="100" [(ngModel)]="newProduct.eco">
+        <button (click)="addProduct()">+ Add Product</button>
+    </div>
+
+
+    <div class="filters">
+        <input [(ngModel)]="searchText" placeholder="🔍 Search Product...">
+        <button (click)="selectedCategory='All'" [class.active]="selectedCategory==='All'">All</button>
+        <button (click)="selectedCategory='Bottle'" [class.active]="selectedCategory==='Bottle'">🍶 Bottle</button>
+        <button (click)="selectedCategory='Bag'" [class.active]="selectedCategory==='Bag'">🛍️ Bag</button>
+        <button (click)="selectedCategory='Daily Use'" [class.active]="selectedCategory==='Daily Use'">🪥 Daily
+            Use</button>
+        <button (click)="selectedCategory='Kitchen'" [class.active]="selectedCategory==='Kitchen'">🍽️ Kitchen</button>
+    </div>
+
+
+    <div class="product-grid">
+        <div class="p-card" *ngFor="let p of filteredProducts" [style.borderColor]="p.color">
+            <span class="rarity" [style.background]="p.color">{{ p.rarity }}</span>
+            <div class="p-emoji">{{ p.emoji }}</div>
+            <h3>{{ p.name }}</h3>
+            <p class="cat">{{ p.category }} | Stock: {{ p.stock }}</p>
+            <p class="price">₹{{ p.price }}</p>
+            <p class="co2">🌍 {{ p.co2 }} CO2</p>
+
+            <p>💪 Durability: {{ p.durability }}%</p>
+            <div class="bar">
+                <div class="durability" [style.width.%]="p.durability"></div>
+            </div>
+
+            <p>♻️ Eco Score: {{ p.eco }}/100</p>
+            <div class="bar">
+                <div class="eco" [style.width.%]="p.eco"></div>
+            </div>
+
+            <div class="actions">
+                <button class="boost" (click)="boostProduct(p)">⚡ Boost</button>
+                <button class="edit">✏️ Edit</button>
+                <button class="del" (click)="deleteProduct(p.id)">🗑️</button>
+            </div>
+        </div>
+    </div>
+
+    <p *ngIf="filteredProducts.length === 0" class="no-data">😢 No products found! Add a new one.</p>
+</div>

@@ -1,0 +1,69 @@
+<div class="top-strip">🌿 Free Delivery on orders above ₹499 &nbsp; • &nbsp; 100% Plastic Free &nbsp; • &nbsp; COD
+    Available</div>
+
+<nav class="navbar navbar-expand-lg custom-nav">
+    <div class="container-fluid">
+        <a class="navbar-brand brand" routerLink="/user/home">
+            <span class="brand-icon">🌿</span>
+            <span class="brand-text">Sustainable <b>Product Store</b></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto nav-pills">
+
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/user/user-dashboard" routerLinkActive="active">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/user/my-profile" routerLinkActive="active">My Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/user/browse-products" routerLinkActive="active">Browse Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/user/add-to-cart" routerLinkActive="active">Add To Cart</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/user/add-to-wishlist" routerLinkActive="active">Wishlist</a>
+                </li>
+
+                <!-- ORDER DROPDOWN - Order wale sagle pages ithe -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false" routerLinkActive="active">My Orders</a>
+                    <ul class="dropdown-menu premium-dropdown">
+                        <li><a class="dropdown-item" routerLink="/user/place-order" routerLinkActive="active">🛒 Place
+                                Order</a></li>
+                        <li><a class="dropdown-item" routerLink="/user/order-history" routerLinkActive="active">📦 Order
+                                History</a></li>
+                        <li><a class="dropdown-item" routerLink="/user/track-order" routerLinkActive="active">🚚 Track
+                                Order</a></li>
+                        <li><a class="dropdown-item" routerLink="/user/cancel-order" routerLinkActive="active">❌ Cancel
+                                Order</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/user/give-feedback" routerLinkActive="active">Give Feedback</a>
+                </li>
+
+            </ul>
+
+            <div class="nav-actions">
+                <a routerLink="/user/browse-products" class="icon-btn" title="Search">🔍</a>
+                <a routerLink="/user/add-to-cart" class="icon-btn" title="Cart">🛒 <span class="cart-count">2</span></a>
+                <a class="nav-link login-btn" routerLink="/user/my-profile" routerLinkActive="active">My Profile</a>
+                <a class="nav-link register-btn" routerLink="/user/logout" routerLinkActive="active">Logout →</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid page-wrap">
+    <router-outlet></router-outlet>
+</div>
+
+<app-footer></app-footer>

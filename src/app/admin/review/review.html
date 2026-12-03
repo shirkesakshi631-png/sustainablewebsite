@@ -1,0 +1,73 @@
+<div class="game-bg">
+    <div class="top-header">
+        <div>
+            <h2>⭐ Review Star Battle 🎮</h2>
+            <p>Collect 5-star reviews like trophies!</p>
+        </div>
+        <div class="player-stats">
+            <span>⭐ {{ xp }} XP</span>
+            <span>🪙 {{ coins }} Coins</span>
+        </div>
+    </div>
+
+
+    <div class="stats-row">
+        <div class="stat-card gold">⭐<h3>{{ counts.avg }} / 5</h3>
+            <p>Average Rating</p>
+        </div>
+        <div class="stat-card">💬<h3>{{ counts.total }}</h3>
+            <p>Total Reviews</p>
+        </div>
+        <div class="stat-card green">🏆<h3>{{ counts.fiveStar }}</h3>
+            <p>5-Star Reviews</p>
+        </div>
+        <div class="stat-card yellow">⏳<h3>{{ counts.pending }}</h3>
+            <p>Pending</p>
+        </div>
+        <div class="stat-card red">🚫<h3>{{ counts.rejected }}</h3>
+            <p>Rejected</p>
+        </div>
+    </div>
+
+
+    <div class="filters">
+        <input [(ngModel)]="searchText" placeholder="🔍 Search by Name, Product...">
+        <button (click)="selectedFilter='All'" [class.active]="selectedFilter==='All'">All</button>
+        <button (click)="selectedFilter='Pending'" [class.active]="selectedFilter==='Pending'">⏳ Pending</button>
+        <button (click)="selectedFilter='Approved'" [class.active]="selectedFilter==='Approved'">✅ Approved</button>
+        <button (click)="selectedFilter='5 Star'" [class.active]="selectedFilter==='5 Star'">⭐ 5 Star</button>
+        <button (click)="selectedFilter='1 Star'" [class.active]="selectedFilter==='1 Star'">💢 1 Star</button>
+    </div>
+
+
+    <div class="review-list">
+        <div class="r-card" *ngFor="let r of filteredReviews" [style.borderColor]="r.color">
+            <div class="r-top">
+                <span class="product">{{ r.productEmoji }} {{ r.product }}</span>
+                <span class="status" [class.approved]="r.status==='Approved'" [class.pending]="r.status==='Pending'"
+                    [class.rejected]="r.status==='Rejected'">{{ r.status }}</span>
+            </div>
+
+            <div class="r-body">
+                <div class="avatar">{{ r.emoji }}</div>
+                <div>
+                    <h3>{{ r.name }} <span class="rating-badge" [ngClass]="getRatingClass(r.rating)">{{ r.rating
+                            }}.0</span></h3>
+                    <p class="date">📅 {{ r.date }} | 👍 {{ r.helpful }} people found helpful</p>
+                    <div class="stars">{{ getStars(r.rating) }}</div>
+                </div>
+            </div>
+
+            <p class="comment">💬 "{{ r.comment }}"</p>
+
+            <div class="actions">
+                <button class="approve" *ngIf="r.status !== 'Approved'" (click)="approveReview(r)">✅ Approve</button>
+                <button class="reject" *ngIf="r.status !== 'Rejected'" (click)="rejectReview(r)">🚫 Reject</button>
+                <button class="reply" (click)="replyReview(r)">💬 Reply</button>
+                <button class="del" (click)="deleteReview(r.id)">🗑️</button>
+            </div>
+        </div>
+    </div>
+
+    <p *ngIf="filteredReviews.length === 0" class="no-data">😢 No reviews found!</p>
+</div>

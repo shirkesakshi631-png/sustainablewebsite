@@ -1,0 +1,60 @@
+<div class="wish-page">
+
+
+    <div class="wish-banner">
+        <div>
+            <span class="love-badge">❤️ My Favourites</span>
+            <h1>Your Wishlist</h1>
+            <p>{{wishlist.length}} items saved for later • Don't let them go away!</p>
+        </div>
+        <div class="banner-heart">💚</div>
+    </div>
+
+
+    <div *ngIf="wishlist.length === 0" class="empty-wish">
+        <div class="big-heart">🤍</div>
+        <h2>No favourites yet</h2>
+        <p>Tap the heart on any product to save it here.</p>
+        <a routerLink="/browse-products" class="explore-btn">Explore Products ✨</a>
+    </div>
+
+
+    <div *ngIf="wishlist.length > 0">
+        <div class="top-action">
+            <p>Showing <b>{{wishlist.length}} saved items</b></p>
+            <button class="clear-btn" (click)="clearAll()">Clear All ✕</button>
+        </div>
+
+        <div class="wish-grid">
+            <div class="wish-card" *ngFor="let p of wishlist; let i = index">
+                <div class="wish-img">
+                    <span class="tag">{{p.tag || 'ECO'}}</span>
+                    <button class="heart-btn" (click)="removeItem(i)">❤️</button>
+                    <div class="emoji">{{p.img}}</div>
+                    <span class="rating">{{p.rating || '⭐ 4.9'}}</span>
+                </div>
+
+                <div class="wish-info">
+                    <span class="cat">{{p.cat}}</span>
+                    <h3>{{p.name}}</h3>
+                    <div class="price">
+                        <b>₹{{p.price}}</b>
+                        <s>₹{{p.old || p.price}}</s>
+                        <span class="save" *ngIf="p.old">Save ₹{{p.old - p.price}}</span>
+                    </div>
+                    <div class="card-btns">
+                        <button class="cart-btn" (click)="moveToCart(p)">🛒 Move To Cart</button>
+                        <button class="delete-btn" (click)="removeItem(i)">🗑️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="bottom-strip">
+            <span>💡 Tip: Wishlist items sell out fast! Move them to cart now.</span>
+            <a routerLink="/browse-products" class="continue">Continue Shopping →</a>
+        </div>
+    </div>
+
+</div>

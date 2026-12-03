@@ -1,0 +1,39 @@
+.details-page { background: #f6fdf6; padding: 20px 8% 50px; }
+.breadcrumb { color: gray; font-size: 13px; margin-bottom: 15px; cursor: pointer; }
+.main-card { display: grid; grid-template-columns: 1fr 1.1fr; gap: 30px; background: white; padding: 25px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.07); }
+.left img { width: 100%; height: 420px; object-fit: cover; border-radius: 20px; }
+.eco-badge { background: #e8f5e9; color: #1a5d1a; text-align: center; padding: 12px; border-radius: 15px; font-weight: bold; margin-top: 12px; }
+.cat-tag { background: #e8f5e9; color: #1a5d1a; padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 12px; }
+.right h1 { font-size: 30px; margin: 12px 0 5px; }
+.rating { color: gray; }
+.price-row { display: flex; gap: 10px; align-items: center; margin: 12px 0; }
+.price-row b { font-size: 28px; color: #1a5d1a; }
+.price-row s { color: #999; }
+.off { background: #fff3e0; color: #e65100; padding: 5px 10px; border-radius: 10px; font-weight: bold; font-size: 12px; }
+.info-box { background: #f6fdf6; border: 1px solid #c8e6c9; padding: 15px; border-radius: 15px; }
+.info-box h3 { margin: 0 0 5px; color: #1a5d1a; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.chips span { background: white; border: 1px solid #c8e6c9; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.qty-row { display: flex; gap: 12px; align-items: center; margin: 18px 0; }
+.qty-row button { width: 35px; height: 35px; border-radius: 50%; border: 1px solid #ddd; background: white; font-size: 18px; cursor: pointer; }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-add { background: #ffcc00; border: none; padding: 14px 28px; border-radius: 30px; font-weight: bold; cursor: pointer; flex: 1; }
+.btn-buy { background: #1a5d1a; color: white; border: none; padding: 14px 28px; border-radius: 30px; font-weight: bold; cursor: pointer; flex: 1.4; }
+.delivery { color: gray; font-size: 13px; margin-top: 12px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 25px; }
+.detail-card { padding: 20px; border-radius: 20px; background: white; border-left: 5px solid #2e7d32; }
+.detail-card h3 { margin: 0 0 8px; }
+.detail-card p { color: #555; line-height: 1.7; }
+.detail-card.green { border-color: #2e7d32; } .detail-card.orange { border-color: #ff9800; } .detail-card.blue { border-color: #3a86ff; } .detail-card.pink { border-color: #ff6b9d; }
+.benefits-box { background: white; padding: 22px; border-radius: 20px; margin-top: 20px; }
+.benefit-list { display: flex; gap: 10px; flex-wrap: wrap; }
+.benefit-list span { background: #e8f5e9; padding: 9px 15px; border-radius: 30px; font-weight: bold; font-size: 13px; }
+.more-title { margin: 35px 0 15px; }
+.more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.more-card { background: white; border-radius: 18px; overflow: hidden; cursor: pointer; border: 2px solid transparent; padding-bottom: 14px; text-align: center; }
+.more-card.active { border-color: #1a5d1a; }
+.more-card img { width: 100%; height: 170px; object-fit: cover; }
+.more-card h4 { padding: 0 12px; font-size: 14px; min-height: 38px; }
+.more-card button { background: white; border: 1px solid #ddd; padding: 8px 16px; border-radius: 30px; cursor: pointer; font-weight: bold; }
+.more-card button.activeBtn { background: #1a5d1a; color: white; }
+@media (max-width: 800px) { .main-card { grid-template-columns: 1fr; } .left img { height: 280px; } }

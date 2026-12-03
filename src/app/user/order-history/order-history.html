@@ -1,0 +1,97 @@
+<div class="orders-page">
+
+
+    <div class="orders-banner">
+        <div>
+            <span class="badge">📦 Order History</span>
+            <h1>My Orders</h1>
+            <p>Track, reorder & manage all your eco orders in one place.</p>
+        </div>
+        <div class="stats">
+            <div class="stat"><b>{{orders.length}}</b><span>Total Orders</span></div>
+            <div class="stat green"><b>₹{{totalSpent}}</b><span>Total Spent</span></div>
+        </div>
+    </div>
+
+
+    <div class="filter-pills">
+        <button [class.active]="filter==='All'" (click)="filter='All'">All ({{orders.length}})</button>
+        <button [class.active]="filter==='Confirmed'" (click)="filter='Confirmed'">Confirmed</button>
+        <button [class.active]="filter==='Shipped'" (click)="filter='Shipped'">Shipped 🚚</button>
+        <button [class.active]="filter==='Delivered'" (click)="filter='Delivered'">Delivered ✅</button>
+        <button [class.active]="filter==='Cancelled'" (click)="filter='Cancelled'">Cancelled</button>
+    </div>
+
+
+    <div *ngIf="filteredOrders.length === 0" class="empty-box">
+        <div class="big">📦</div>
+        <h2>No {{filter}} orders yet</h2>
+        <p>Chala, pahila order karuya!</p>
+        <a routerLink="/browse-products" class="shop-btn">Shop Now →</a>
+    </div>
+
+
+    <div class="order-card" *ngFor="let o of filteredOrders">
+
+
+        <div class="card-top">
+            <div class="order-id">
+                <span class="id-badge">🧾 {{o.id}}</span>
+                <span class="date">📅 {{o.date}}</span>
+            </div>
+            <span class="status" [ngClass]="o.status.toLowerCase()">{{o.status}}</span>
+        </div>
+
+
+        <div class="timeline">
+            <div class="t-step" [class.done]="o.status !== 'Cancelled'">
+                <div class="dot">✓</div><span>Confirmed</span>
+            </div>
+            <div class="t-line" [class.fill]="o.status==='Shipped' || o.status==='Delivered'"></div>
+            <div class="t-step" [class.done]="o.status==='Shipped' || o.status==='Delivered'">
+                <div class="dot">🚚</div><span>Shipped</span>
+            </div>
+            <div class="t-line" [class.fill]="o.status==='Delivered'"></div>
+            <div class="t-step" [class.done]="o.status==='Delivered'">
+                <div class="dot">🏠</div><span>Delivered</span>
+            </div>
+        </div>
+
+
+        <div class="items">
+            <div class="item" *ngFor="let p of o.items">
+                <div class="item-img">{{p.img}}</div>
+                <div class="item-info">
+                    <b>{{p.name}}</b>
+                    <span>Qty: {{p.qty || 1}} • ₹{{p.price}}</span>
+                </div>
+                <b class="item-price">₹{{p.price * (p.qty || 1)}}</b>
+            </div>
+        </div>
+
+
+        <div class="card-bottom">
+            <div class="bottom-info">
+                <span>💳 {{o.payment}}</span>
+                <span>📍 {{o.address}}</span>
+                <span class="total">Total: <b>₹{{o.total}}</b></span>
+            </div>
+            <div class="actions">
+                <button *ngIf="o.status === 'Delivered'" class="btn reorder" (click)="reorder(o)">🔄 Reorder</button>
+                <button *ngIf="o.status !== 'Delivered' && o.status !== 'Cancelled'" class="btn track"
+                    (click)="trackOrder(o)">Track Order 🚚</button>
+                <button *ngIf="o.status === 'Confirmed' || o.status === 'Shipped'" class="btn cancel"
+                    (click)="cancelOrder(o)">Cancel ✕</button>
+                <button *ngIf="o.status === 'Delivered'" class="btn review">⭐ Rate</button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="help-box">
+        <span>Need help? <b>Chat with us 💬</b> • 7 Days Easy Return</span>
+        <a routerLink="/browse-products">Continue Shopping →</a>
+    </div>
+
+</div>

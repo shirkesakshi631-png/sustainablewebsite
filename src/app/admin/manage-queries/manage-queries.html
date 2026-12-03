@@ -1,0 +1,76 @@
+<div class="game-bg">
+    <div class="top-header">
+        <div>
+            <h2>💬 Query Quest Arena 🎮</h2>
+            <p>Solve customer quests and earn XP!</p>
+        </div>
+        <div class="player-stats">
+            <span>⭐ {{ xp }} XP</span>
+            <span>🪙 {{ coins }} Coins</span>
+        </div>
+    </div>
+
+
+    <div class="stats-row">
+        <div class="stat-card">💬<h3>{{ counts.total }}</h3>
+            <p>Total Queries</p>
+        </div>
+        <div class="stat-card red">🆕<h3>{{ counts.new }}</h3>
+            <p>New Quests</p>
+        </div>
+        <div class="stat-card yellow">⚔️<h3>{{ counts.progress }}</h3>
+            <p>In Battle</p>
+        </div>
+        <div class="stat-card green">🏆<h3>{{ counts.resolved }}</h3>
+            <p>Resolved</p>
+        </div>
+    </div>
+
+
+    <div class="filters">
+        <input [(ngModel)]="searchText" placeholder="🔍 Search by Name, Subject, Ticket ID...">
+        <button (click)="selectedFilter='All'" [class.active]="selectedFilter==='All'">All</button>
+        <button (click)="selectedFilter='New'" [class.active]="selectedFilter==='New'">🆕 New</button>
+        <button (click)="selectedFilter='In Progress'" [class.active]="selectedFilter==='In Progress'">⚔️ In
+            Progress</button>
+        <button (click)="selectedFilter='Resolved'" [class.active]="selectedFilter==='Resolved'">🏆 Resolved</button>
+    </div>
+
+
+    <div class="query-list">
+        <div class="q-card" *ngFor="let q of filteredQueries" [style.borderColor]="q.color">
+            <div class="q-top">
+                <span class="ticket">{{ q.ticket }}</span>
+                <span class="status" [ngClass]="getStatusClass(q.status)">{{ q.status }}</span>
+            </div>
+
+            <div class="q-body">
+                <div class="avatar">{{ q.emoji }}</div>
+                <div class="q-info">
+                    <h3>{{ q.name }}</h3>
+                    <p>{{ q.email }} | 📅 {{ q.date }}</p>
+                    <span class="cat">{{ q.category }}</span>
+                    <span class="priority" [style.background]="q.color">⚡ {{ q.priority }} Priority</span>
+                </div>
+            </div>
+
+            <h4>❓ {{ q.subject }}</h4>
+            <p class="msg">💬 "{{ q.message }}"</p>
+
+            <div class="reply-box" *ngIf="q.status !== 'Resolved'">
+                <input [(ngModel)]="replyText" placeholder="Type your reply...">
+                <button (click)="replyToUser(q)">📩 Send Reply</button>
+            </div>
+
+            <div class="actions">
+                <button class="start" *ngIf="q.status === 'New'" (click)="startQuest(q)">⚔️ Start Quest</button>
+                <button class="resolve" *ngIf="q.status !== 'Resolved'" (click)="resolveQuest(q)">🏆 Mark
+                    Resolved</button>
+                <button class="view">👁️ View</button>
+                <button class="del" (click)="deleteQuery(q.id)">🗑️</button>
+            </div>
+        </div>
+    </div>
+
+    <p *ngIf="filteredQueries.length === 0" class="no-data">😢 No queries found!</p>
+</div>

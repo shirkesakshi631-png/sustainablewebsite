@@ -1,0 +1,220 @@
+.game-bg {
+    background: #f0fdf4;
+    padding: 20px;
+    border-radius: 20px;
+    font-family: 'Comic Sans MS', cursive;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.top-header h2 {
+    color: #166534;
+    margin: 0;
+}
+
+.player-stats span {
+    background: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-left: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+}
+
+.stats-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: white;
+    flex: 1;
+    min-width: 130px;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    font-size: 22px;
+}
+
+.stat-card h3 {
+    margin: 5px 0 0 0;
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 13px;
+    color: gray;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters input {
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    flex: 1;
+    min-width: 200px;
+}
+
+.filters button {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid #bbf7d0;
+    background: white;
+    cursor: pointer;
+}
+
+.filters button.active {
+    background: #22c55e;
+    color: white;
+}
+
+.order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.o-card {
+    background: white;
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid #22c55e;
+}
+
+.o-top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.o-id {
+    font-weight: bold;
+}
+
+.status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status.new {
+    background: #fef08a;
+}
+
+.status.packing {
+    background: #fed7aa;
+}
+
+.status.shipped {
+    background: #bae6fd;
+}
+
+.status.out {
+    background: #e9d5ff;
+}
+
+.status.delivered {
+    background: #bbf7d0;
+}
+
+.o-body {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    gap: 10px;
+}
+
+.customer {
+    font-size: 18px;
+}
+
+.eco {
+    background: #dcfce7;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.progress-track {
+    display: flex;
+    justify-content: space-between;
+    font-size: 22px;
+    opacity: 0.4;
+}
+
+.progress-track span.done {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.bar {
+    background: #eee;
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.fill {
+    background: #22c55e;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: gray;
+    margin: 5px 0 10px 0;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.next {
+    background: #22c55e;
+    color: white;
+    font-weight: bold;
+}
+
+.done-btn {
+    background: #bbf7d0;
+}
+
+.view {
+    background: #bae6fd;
+}
+
+.del {
+    background: #fecaca;
+}
+
+.no-data {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 20px;
+}

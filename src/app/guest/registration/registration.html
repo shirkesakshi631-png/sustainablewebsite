@@ -1,0 +1,107 @@
+<div class="reg-wrapper">
+  <div class="reg-card">
+
+    <!-- LEFT - BRANDING PANEL -->
+    <div class="left-panel">
+      <div class="logo">✦ MEGA<span>MART</span></div>
+      <h2>Join MegaMart<br>Today!</h2>
+      <p>Create your account and unlock exclusive deals, faster checkout and personalized offers made just for you.</p>
+
+      <div class="steps">
+        <div class="step"><span>1</span>
+          <div><b>Create Account</b><small>It takes only 30 seconds</small></div>
+        </div>
+        <div class="step"><span>2</span>
+          <div><b>Login Securely</b><small>Your data is 100% safe</small></div>
+        </div>
+        <div class="step"><span>3</span>
+          <div><b>Start Shopping</b><small>Explore 10,000+ products</small></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div><b>50K+</b><small>Happy Users</small></div>
+        <div><b>10K+</b><small>Products</small></div>
+        <div><b>4.9 ★</b><small>Rating</small></div>
+      </div>
+    </div>
+
+    <!-- RIGHT - FORM PANEL -->
+    <div class="right-panel">
+      <div class="top-badge">✨ New Here? Welcome!</div>
+      <h3>Create Account</h3>
+      <p class="sub">Fill in your details to get started.</p>
+
+      <div *ngIf="errorMsg" class="alert error">⚠️ {{ errorMsg }}</div>
+      <div *ngIf="successMsg" class="alert success">✅ {{ successMsg }}</div>
+
+      <form (ngSubmit)="onRegister()">
+
+        <label>Full Name *</label>
+        <div class="input-box">
+          <span>👤</span>
+          <input type="text" [(ngModel)]="fullName" name="fullName" placeholder="enter your name" required>
+        </div>
+
+        <label>Email Address *</label>
+        <div class="input-box">
+          <span>📧</span>
+          <input type="email" [(ngModel)]="email" name="email" placeholder="enter your email" required>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label>Phone Number</label>
+            <div class="input-box">
+              <span>📱</span>
+              <input type="tel" [(ngModel)]="phone" name="phone" placeholder="enter your number">
+            </div>
+          </div>
+          <div>
+            <label>Password *</label>
+            <div class="input-box">
+              <span>🔒</span>
+              <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password"
+                placeholder="Min 6 chars" required>
+              <span class="eye" (click)="showPassword = !showPassword">{{ showPassword ? '🙈' : '👁️' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="strength-row" *ngIf="password">
+          <small>Strength: <b [ngClass]="passwordStrength.toLowerCase()">{{ passwordStrength }}</b></small>
+          <div class="bar">
+            <div [ngClass]="passwordStrength.toLowerCase()"
+              [style.width]="passwordStrength === 'Weak' ? '33%' : passwordStrength === 'Medium' ? '66%' : '100%'">
+            </div>
+          </div>
+        </div>
+
+        <label>Confirm Password *</label>
+        <div class="input-box" [class.match]="confirmPassword && password === confirmPassword">
+          <span>✅</span>
+          <input [type]="showConfirmPassword ? 'text' : 'password'" [(ngModel)]="confirmPassword" name="confirmPassword"
+            placeholder="Repeat password" required>
+          <span class="eye" (click)="showConfirmPassword = !showConfirmPassword">{{ showConfirmPassword ? '🙈' : '👁️'
+            }}</span>
+          <span *ngIf="confirmPassword && password === confirmPassword" class="tick">✔️</span>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" [(ngModel)]="agree" name="agree">
+          I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+        </label>
+
+        <button type="submit" [disabled]="isLoading" class="reg-btn">
+          {{ isLoading ? 'Creating Account... ⏳' : 'CREATE ACCOUNT →' }}
+        </button>
+
+      </form>
+
+      <div class="divider"><span>OR</span></div>
+      <button type="button" class="google-btn">🔍 Sign up with Google</button>
+      <p class="login-text">Already have an account? <a routerLink="/login">Login Here</a></p>
+    </div>
+
+  </div>
+</div>

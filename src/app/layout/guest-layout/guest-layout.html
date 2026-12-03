@@ -1,0 +1,55 @@
+<!-- TOP STRIP -->
+<div class="top-strip">🌿 Free Delivery on orders above ₹499 &nbsp; • &nbsp; 100% Plastic Free &nbsp; • &nbsp; COD
+  Available</div>
+
+<nav class="navbar navbar-expand-lg custom-nav">
+  <div class="container-fluid">
+    <a class="navbar-brand brand" routerLink="/user">
+      <span class="brand-icon">🌿</span>
+      <span class="brand-text">Sustainable <b>Product Store</b></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto nav-pills">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact: true}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about-us" routerLinkActive="active">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/view-products" routerLinkActive="active">View Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/product-categories" routerLinkActive="active">Product Categories</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/product-details" routerLinkActive="active">Product Details</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact-us" routerLinkActive="active">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/frequently-questions" routerLinkActive="active">FAQ</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a routerLink="/view-products" class="icon-btn" title="Search">🔍</a>
+        <a routerLink="/view-products" class="icon-btn" title="Cart">🛒 <span class="cart-count">2</span></a>
+        <a class="nav-link login-btn" routerLink="/login" routerLinkActive="active">Login</a>
+        <a class="nav-link register-btn" routerLink="/registration" routerLinkActive="active">Register →</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid page-wrap">
+  <router-outlet></router-outlet>
+</div>
+
+<app-footer></app-footer>

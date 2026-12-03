@@ -1,0 +1,35 @@
+<div class="admin-wrapper">
+
+  <!-- TOP NAVBAR -->
+  <div class="topbar">
+    <button (click)="toggleSidebar()">☰</button>
+    <h3>Admin Panel</h3>
+    <a routerLink="/admin/logout">Logout</a>
+  </div>
+
+  <!-- SIDEBAR - PHOTO MADHLE SAGLE PAGES -->
+  <div class="sidebar" *ngIf="sidebarOpen">
+    <ul>
+      <li><a routerLink="/admin/admin-dashboard" routerLinkActive="active">📊 Dashboard</a></li>
+      <li><a routerLink="/admin/manage-product" routerLinkActive="active">📦 Manage Product</a></li>
+      <li><a routerLink="/admin/manage-categories" routerLinkActive="active">🗂️ Manage Categories</a></li>
+      <li><a routerLink="/admin/manage-orders" routerLinkActive="active">🛒 Manage Orders</a></li>
+      <li><a routerLink="/admin/manage-payments" routerLinkActive="active">💳 Manage Payments</a></li>
+      <li><a routerLink="/admin/manage-inventory" routerLinkActive="active">📦 Manage Inventory</a></li>
+      <li><a routerLink="/admin/manage-users" routerLinkActive="active">👥 Manage Users</a></li>
+      <li><a routerLink="/admin/managee-offers" routerLinkActive="active">🎁 Manage Offers</a></li>
+      <li><a routerLink="/admin/manage-queries" routerLinkActive="active">❓ Manage Queries</a></li>
+      <li><a routerLink="/admin/review" routerLinkActive="active">⭐ Review</a></li>
+      <li><a routerLink="/admin/generate-reports" routerLinkActive="active">📄 Generate Reports</a></li>
+
+      <li><a routerLink="/admin/admin-login" routerLinkActive="active">🔑 Admin Login</a></li>
+      <li><a routerLink="/admin/logout" routerLinkActive="active">🚪 Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- ITHUN PAGE BADALNAR -->
+  <div class="main-content">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

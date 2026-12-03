@@ -1,0 +1,107 @@
+<div class="cancel-page">
+
+    
+    <div class="header">
+        <a routerLink="/my-orders" class="back-link">← Back To My Orders</a>
+        <h1>Cancel Order</h1>
+        <p>We are sad to see you go. Please tell us why.</p>
+    </div>
+
+    
+    <div class="order-card">
+        <div class="order-top">
+            <span class="order-id">Order ID: {{order.id}}</span>
+            <span class="order-date">{{order.date}}</span>
+            <span class="status">{{order.status}}</span>
+        </div>
+
+        <div class="item" *ngFor="let p of order.items">
+            <div class="item-img">{{p.img}}</div>
+            <div class="item-info">
+                <b>{{p.name}}</b>
+                <span>Qty: {{p.qty || 1}} | {{order.payment}}</span>
+            </div>
+            <b>₹{{p.price * (p.qty || 1)}}</b>
+        </div>
+
+        <div class="total-row">
+            <span>Total Amount To Refund</span>
+            <b>₹{{order.total}}</b>
+        </div>
+    </div>
+
+    
+    <div *ngIf="step === 1" class="card">
+        <h2>1. Why Do You Want To Cancel?</h2>
+        <p class="subtitle">Select one reason below</p>
+
+        <div class="reason-grid">
+            <div class="reason-box" *ngFor="let r of reasons" [class.selected]="selectedReason === r.title"
+                (click)="selectReason(r.title)">
+                <span class="reason-emoji">{{r.emoji}}</span>
+                <b>{{r.title}}</b>
+                <span>{{r.desc}}</span>
+                <span class="tick" *ngIf="selectedReason === r.title">✓</span>
+            </div>
+        </div>
+
+        <div *ngIf="selectedReason === 'Other Reason'" class="other-box">
+            <label>Please tell us more</label>
+            <textarea [(ngModel)]="otherReason" rows="3" placeholder="Write your reason here..."></textarea>
+        </div>
+
+        <button class="continue-btn" (click)="goToOffer()">Continue →</button>
+    </div>
+
+    
+    <div *ngIf="step === 2" class="card">
+        <div class="sad-emoji">🥺</div>
+        <h2>Wait! Before You Go...</h2>
+        <p class="subtitle">We have a special offer only for you</p>
+
+        <div class="offer-box">
+            <h3>🎁 Do Not Cancel, Get This Instead</h3>
+            <ul>
+                <li>✅ <b>10% OFF</b> on your next order</li>
+                <li>✅ <b>FREE Delivery</b> on this order</li>
+                <li>✅ <b>50 Eco Coins</b> added to your wallet</li>
+            </ul>
+        </div>
+
+        <p class="reason-show">Your Reason: <b>{{selectedReason}}</b></p>
+
+        <div class="btn-row">
+            <button class="keep-btn" (click)="keepOrder()">Keep My Order ❤️</button>
+            <button class="cancel-btn" (click)="confirmCancel()">Still Cancel Order</button>
+        </div>
+    </div>
+
+    
+    <div *ngIf="step === 3" class="card center">
+        <div class="sad-emoji big">😭</div>
+        <h2>Cancelling Your Order...</h2>
+        <p>Please wait a moment</p>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+
+    
+    <div *ngIf="step === 4" class="card center success-card">
+        <div class="success-icon">✓</div>
+        <h2>Order Cancelled Successfully</h2>
+        <p>Order ID <b>{{order.id}}</b> has been cancelled.</p>
+        <p>Refund of <b>₹{{order.total}}</b> will be credited within 3-5 working days.</p>
+
+        <div class="success-info">
+            <span>Reason: {{selectedReason}}</span>
+            <span>Refund Mode: {{order.payment}}</span>
+        </div>
+
+        <div class="btn-row">
+            <button class="keep-btn" (click)="goToOrders()">Go To My Orders</button>
+            <a routerLink="/browse-products" class="shop-btn">Shop Again →</a>
+        </div>
+    </div>
+
+</div>

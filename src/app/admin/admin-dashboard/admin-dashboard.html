@@ -1,0 +1,43 @@
+<div class="game-bg">
+    <h2>🌱 Welcome Back, Admin! 🌸</h2>
+    <p>Your garden is looking beautiful today!</p>
+
+    <div class="plant-card">
+        <div class="plant-left">
+            <div class="plant-emoji">{{ plantStage }}</div>
+            <h3>{{ plantName }}</h3>
+            <p>Level {{ level }} Plant</p>
+            <button (click)="waterPlant()">💧 Give Water</button>
+        </div>
+        <div class="plant-right">
+            <p>⭐ XP: {{ xp }} / {{ maxXp }}</p>
+            <div class="xp-bar">
+                <div class="xp-fill" [style.width.%]="xp / maxXp * 100"></div>
+            </div>
+            <p>💧 Water: {{ water }}%</p>
+            <div class="xp-bar">
+                <div class="water-fill" [style.width.%]="water"></div>
+            </div>
+            <p>🪙 Coins: {{ coins }}</p>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card" *ngFor="let s of stats">
+            <div class="stat-icon">{{ s.icon }}</div>
+            <h3>{{ s.value }}</h3>
+            <p>{{ s.title }}</p>
+            <span>{{ s.msg }}</span>
+        </div>
+    </div>
+
+    <div class="quest-card">
+        <h3>🎮 Today's Quests</h3>
+        <div class="quest" *ngFor="let q of quests; let i = index" (click)="completeQuest(i)">
+            <input type="checkbox" [checked]="q.done">
+            <span [class.done]="q.done">{{ q.task }}</span>
+            <b>{{ q.xp }}</b>
+        </div>
+        <p class="hint">Click on a quest to complete it and earn XP!</p>
+    </div>
+</div>

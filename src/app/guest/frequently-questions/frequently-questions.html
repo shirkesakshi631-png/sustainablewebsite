@@ -1,0 +1,55 @@
+<div class="faq-page">
+    <div class="hero">
+        <span class="badge">❓ Need Help? We Are Here</span>
+        <h1>Frequently Asked <span>Questions</span></h1>
+        <p>You will find your answer here. If not, message us below.</p>
+
+        <div class="search-box">
+            <span>🔍</span>
+            <input placeholder="Search your question... e.g. delivery, return, payment" [(ngModel)]="searchText"
+                name="search">
+            <button *ngIf="searchText" (click)="searchText=''">✖</button>
+        </div>
+
+        <div class="categories">
+            <button *ngFor="let c of categories" [class.active]="selectedCategory===c"
+                (click)="setCategory(c)">{{c}}</button>
+        </div>
+    </div>
+
+    <p class="count">Showing <b>{{filteredFaqs.length}}</b> questions • Category: <b>{{selectedCategory}}</b></p>
+
+    <div class="faq-list">
+        <div class="faq-item" *ngFor="let f of filteredFaqs" [class.open]="f.open" (click)="toggleFaq(f)">
+            <div class="faq-top">
+                <span class="faq-icon">{{f.icon}}</span>
+                <div class="faq-text"><span class="cat-tag">{{f.cat}}</span>
+                    <h3>{{f.q}}</h3>
+                </div>
+                <span class="plus">{{f.open ? '-' : '+'}}</span>
+            </div>
+            <p class="answer" *ngIf="f.open">✅ {{f.a}}</p>
+        </div>
+
+        <div class="no-result" *ngIf="filteredFaqs.length===0">
+            <div class="no-emoji">😕</div>
+            <h3>Oops! Question Not Found</h3>
+            <p>Nothing found for "{{searchText}}". Try a different word, or message us below.</p>
+            <button routerLink="/contact-us">Contact Us →</button>
+        </div>
+    </div>
+
+    <div class="help-box">
+        <div class="help-left">
+            <div class="help-emoji">💬</div>
+            <div>
+                <h2>Still No Answer Found?</h2>
+                <p>Our team is available 9 AM - 8 PM. You will get a reply in 2 hours.</p>
+            </div>
+        </div>
+        <div class="help-btns">
+            <button class="btn-green" routerLink="/contact-us">Send Message →</button>
+            <button class="btn-white">📞 Call: +91 98765 43210</button>
+        </div>
+    </div>
+</div>

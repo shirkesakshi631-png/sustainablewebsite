@@ -1,0 +1,95 @@
+<div class="page-wrap">
+
+    <h1>Place Order</h1>
+    <p class="sub">Almost done! Just 3 small steps.</p>
+
+    <!-- STEPS -->
+    <div class="steps">
+        <div class="step active"><span>1</span> Address</div>
+        <div class="line"></div>
+        <div class="step active"><span>2</span> Payment</div>
+        <div class="line"></div>
+        <div class="step"><span>3</span> Confirm</div>
+    </div>
+
+    <div class="main-grid">
+
+        <!-- LEFT SIDE -->
+        <div class="left">
+
+            <!-- 1. DELIVERY ADDRESS -->
+            <div class="card">
+                <h3>1. Delivery Address</h3>
+                <label>Full Name *</label>
+                <input [(ngModel)]="fullName" placeholder="Ex. Rohan Patil" />
+
+                <label>Mobile Number *</label>
+                <input [(ngModel)]="mobile" placeholder="Ex. 9876543210" />
+
+                <label>Full Address *</label>
+                <textarea [(ngModel)]="address" placeholder="House no, Street, Area..."></textarea>
+
+                <div class="row">
+                    <div>
+                        <label>City *</label>
+                        <input [(ngModel)]="city" placeholder="Satara" />
+                    </div>
+                    <div>
+                        <label>Pincode *</label>
+                        <input [(ngModel)]="pincode" placeholder="415001" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. PAYMENT -->
+            <div class="card">
+                <h3>2. Payment</h3>
+                <div class="payments">
+                    <button type="button" class="pay-btn" *ngFor="let p of payments"
+                        [class.selected]="paymentMethod === p" (click)="paymentMethod = p">{{ p }}</button>
+                </div>
+                <p class="secure">🔒 100% Secure Checkout</p>
+            </div>
+
+            <button (click)="placeOrder()" class="place-btn">Continue To Payment →</button>
+            <p class="msg">{{ msg }}</p>
+
+        </div>
+
+        <!-- RIGHT SIDE - ORDER SUMMARY -->
+        <div class="right">
+            <div class="card summary-card">
+                <h3>Order Summary</h3>
+
+                <div class="item" *ngFor="let item of items">
+                    <span>{{ item.name }}</span>
+                    <b>₹{{ item.price }}</b>
+                </div>
+
+                <hr />
+
+                <div class="item"><span>Subtotal</span><span>₹{{ subtotal }}</span></div>
+                <div class="item"><span>Delivery</span><span>{{ deliveryCharge === 0 ? 'FREE' : '₹' + deliveryCharge
+                        }}</span></div>
+                <div class="item green" *ngIf="discount > 0"><span>Coupon Discount (ECO10)</span><span>- ₹{{ discount
+                        }}</span></div>
+
+                <hr />
+
+                <div class="item total"><span>Total To Pay</span><b>₹{{ totalPay }}</b></div>
+
+                <div class="coupon-box">
+                    <input [(ngModel)]="couponCode" placeholder="ECO10 code - Upto 10% off" />
+                    <button (click)="applyCoupon()">Apply</button>
+                </div>
+                <p class="coupon-msg" [class.success]="couponApplied">{{ couponMsg }}</p>
+
+                <div class="features">
+                    <span>✓ 7 Days Easy Return</span>
+                    <span>✓ Eco Packaging</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

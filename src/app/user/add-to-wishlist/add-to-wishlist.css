@@ -1,0 +1,307 @@
+.wish-page {
+    background: #fff5f7;
+    min-height: 100vh;
+    padding: 0 0 40px;
+    font-family: 'Segoe UI', sans-serif
+}
+
+.wish-banner {
+    background: linear-gradient(135deg, #2e5a33 0%, #4a9a5a 50%, #81c784 100%);
+    color: #fff;
+    padding: 35px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 35px 35px;
+    box-shadow: 0 10px 30px rgba(46, 90, 51, .25)
+}
+
+.love-badge {
+    background: rgba(255, 255, 255, .25);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px
+}
+
+.wish-banner h1 {
+    font-size: 34px;
+    margin: 12px 0 6px;
+    font-weight: 900;
+    letter-spacing: -.5px
+}
+
+.wish-banner p {
+    opacity: .9;
+    font-size: 14px;
+    margin: 0
+}
+
+.banner-heart {
+    font-size: 80px;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, .2));
+    animation: float 2.5s ease-in-out infinite
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-10px)
+    }
+}
+
+.empty-wish {
+    text-align: center;
+    padding: 60px 20px
+}
+
+.big-heart {
+    font-size: 80px
+}
+
+.empty-wish h2 {
+    font-size: 24px;
+    color: #333
+}
+
+.empty-wish p {
+    color: #888
+}
+
+.explore-btn {
+    display: inline-block;
+    background: #2e5a33;
+    color: #fff;
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 800;
+    margin-top: 15px;
+    box-shadow: 0 8px 20px rgba(46, 90, 51, .3)
+}
+
+.top-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 4% 10px
+}
+
+.top-action p {
+    color: #666;
+    font-size: 14px;
+    margin: 0
+}
+
+.clear-btn {
+    background: #fff;
+    border: 1.5px solid #ffcdd2;
+    color: #e53935;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.wish-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 10px 4%
+}
+
+.wish-card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
+    transition: .3s;
+    border: 1px solid #ffeef2
+}
+
+.wish-card:hover {
+    transform: translateY(-7px) rotate(-.5deg);
+    box-shadow: 0 15px 30px rgba(229, 57, 53, .15)
+}
+
+.wish-img {
+    background: linear-gradient(180deg, #f1f8e9, #e8f5e9);
+    height: 190px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.wish-img .emoji {
+    font-size: 85px;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .12))
+}
+
+.tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #2e5a33;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 20px;
+    letter-spacing: .5px
+}
+
+.heart-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: #fff;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .12);
+    transition: .2s
+}
+
+.heart-btn:hover {
+    transform: scale(1.15)
+}
+
+.rating {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: #fff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .1)
+}
+
+.wish-info {
+    padding: 16px
+}
+
+.wish-info .cat {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: .5px
+}
+
+.wish-info h3 {
+    font-size: 16px;
+    margin: 6px 0 8px;
+    color: #222
+}
+
+.price b {
+    font-size: 18px;
+    color: #2e5a33
+}
+
+.price s {
+    color: #aaa;
+    font-size: 13px;
+    margin-left: 5px
+}
+
+.save {
+    background: #e8f5e9;
+    color: #2e5a33;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-left: 6px
+}
+
+.card-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px
+}
+
+.cart-btn {
+    flex: 1;
+    background: #2e5a33;
+    color: #fff;
+    border: none;
+    padding: 11px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer
+}
+
+.cart-btn:hover {
+    background: #1e3d24
+}
+
+.delete-btn {
+    width: 44px;
+    background: #fff0f0;
+    border: 1px solid #ffcdd2;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 16px
+}
+
+.bottom-strip {
+    margin: 25px 4% 0;
+    background: #fff;
+    border: 1.5px dashed #a5d6a7;
+    padding: 16px 20px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+    color: #2e5a33;
+    font-weight: 600
+}
+
+.continue {
+    color: #2e5a33;
+    font-weight: 800;
+    text-decoration: none
+}
+
+@media(max-width:1000px) {
+    .wish-grid {
+        grid-template-columns: repeat(3, 1fr)
+    }
+}
+
+@media(max-width:700px) {
+    .wish-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .wish-banner h1 {
+        font-size: 26px
+    }
+
+    .banner-heart {
+        font-size: 50px
+    }
+}
+
+@media(max-width:480px) {
+    .wish-grid {
+        grid-template-columns: 1fr
+    }
+}

@@ -1,0 +1,238 @@
+.game-bg {
+    background: #f0fdf4;
+    padding: 20px;
+    border-radius: 20px;
+    font-family: 'Comic Sans MS', cursive;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.top-header h2 {
+    color: #166534;
+    margin: 0;
+}
+
+.player-stats span {
+    background: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-left: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+}
+
+.stats-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: white;
+    flex: 1;
+    min-width: 130px;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    font-size: 22px;
+}
+
+.stat-card h3 {
+    margin: 5px 0 0 0;
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 13px;
+    color: gray;
+}
+
+.stat-card.gold {
+    border-top: 5px solid #ffd700;
+}
+
+.stat-card.green {
+    border-top: 5px solid #22c55e;
+}
+
+.stat-card.yellow {
+    border-top: 5px solid #facc15;
+}
+
+.stat-card.red {
+    border-top: 5px solid #ef4444;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters input {
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    flex: 1;
+    min-width: 200px;
+}
+
+.filters button {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid #bbf7d0;
+    background: white;
+    cursor: pointer;
+}
+
+.filters button.active {
+    background: #22c55e;
+    color: white;
+}
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.r-card {
+    background: white;
+    border: 3px solid #ddd;
+    border-left: 8px solid #ffd700;
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.r-card:hover {
+    transform: scale(1.01);
+    transition: 0.2s;
+}
+
+.r-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.product {
+    font-weight: bold;
+}
+
+.status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status.approved {
+    background: #bbf7d0;
+}
+
+.status.pending {
+    background: #fef08a;
+}
+
+.status.rejected {
+    background: #fecaca;
+}
+
+.r-body {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.avatar {
+    font-size: 50px;
+}
+
+.r-body h3 {
+    margin: 0;
+}
+
+.date {
+    color: gray;
+    font-size: 13px;
+    margin: 2px 0;
+}
+
+.stars {
+    font-size: 20px;
+}
+
+.rating-badge {
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: white;
+}
+
+.rating-badge.good {
+    background: #22c55e;
+}
+
+.rating-badge.average {
+    background: #eab308;
+}
+
+.rating-badge.bad {
+    background: #ef4444;
+}
+
+.comment {
+    background: #fffbeb;
+    padding: 12px;
+    border-radius: 10px;
+    font-style: italic;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.actions button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.approve {
+    background: #22c55e;
+    color: white;
+    font-weight: bold;
+}
+
+.reject {
+    background: #fecaca;
+    font-weight: bold;
+}
+
+.reply {
+    background: #bae6fd;
+}
+
+.del {
+    background: #e5e7eb;
+}
+
+.no-data {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 20px;
+}
