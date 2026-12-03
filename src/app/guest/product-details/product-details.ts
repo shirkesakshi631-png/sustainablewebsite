@@ -19,7 +19,7 @@ export class ProductDetails {
 
   products = [
     {
-      name: 'Bamboo Toothbrush - Pack of 4', category: 'Personal Care', price: 'Rs.199', old: 'Rs.299', rating: '4.9', reviews: '2,340', image: 'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800',
+      name: 'Bamboo Toothbrush - Pack of 4', category: 'Personal Care', price: 'Rs.199', old: 'Rs.299', rating: '4.9', reviews: '2,340', image: 'assets/https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800',
       madeFrom: '100% Natural Bamboo + Charcoal Bristles',
       materials: ['Bamboo Wood', 'Charcoal Bristles', 'No Plastic Handle', 'Beeswax Coating'],
       howMade: 'Bamboo is cut into small sticks, polished with coconut oil, dried in sunlight for 2 days, then soft charcoal bristles are fixed. No chemical coating is used.',
@@ -29,7 +29,7 @@ export class ProductDetails {
       usage: 'Use 2 times a day. Change after 3 months. Old brush can be buried in garden soil - it becomes compost.'
     },
     {
-      name: 'Handmade Natural Soap', category: 'Personal Care', price: 'Rs.249', old: 'Rs.399', rating: '5.0', reviews: '1,890', image: 'soap.jpg',
+      name: 'Handmade Natural Soap', category: 'Personal Care', price: 'Rs.249', old: 'Rs.399', rating: '5.0', reviews: '1,890', image: 'assets/soap.jpg',
       madeFrom: 'Coconut Oil + Shea Butter + Turmeric + Aloe Vera',
       materials: ['Cold Pressed Coconut Oil', 'Shea Butter', 'Turmeric', 'Aloe Vera', 'No SLS', 'No Paraben'],
       howMade: 'Step 1: Coconut oil and Shea butter are melted on low heat. Step 2: Turmeric and Aloe Vera are mixed. Step 3: Mixture is poured in wooden mould and kept for 48 hours. Step 4: Cut into bars and dried in shade for 7 days. No chemicals are added.',
@@ -39,7 +39,7 @@ export class ProductDetails {
       usage: 'Use daily for bath and face. Keep soap in dry soap dish after use, so it lasts 1 month longer.'
     },
     {
-      name: 'Organic Face Serum', category: 'Personal Care', price: 'Rs.299', old: 'Rs.399', rating: '4.8', reviews: '980', image: 'serum.jpg',
+      name: 'Organic Face Serum', category: 'Personal Care', price: 'Rs.299', old: 'Rs.399', rating: '4.8', reviews: '980', image: 'assets/serum.jpg',
       madeFrom: 'Rosehip Oil + Vitamin C + Vitamin E + Aloe Vera Gel',
       materials: ['Rosehip Oil', 'Vitamin C', 'Vitamin E', 'Aloe Vera', 'Glass Bottle'],
       howMade: 'Step 1: Rosehip seeds are cold pressed to get oil. Step 2: Vitamin C and E are mixed slowly. Step 3: Aloe Vera gel is added for cooling. Step 4: Filled in glass bottle without any preservative.',
@@ -49,7 +49,7 @@ export class ProductDetails {
       usage: 'At night before sleeping, take 2-3 drops and massage on clean face. Use daily for best result.'
     },
     {
-      name: 'Wild Forest Honey - 500g', category: 'Organic Food', price: 'Rs.299', old: 'Rs.399', rating: '4.9', reviews: '3,100', image: 'honey.jpg',
+      name: 'Wild Forest Honey - 500g', category: 'Organic Food', price: 'Rs.299', old: 'Rs.399', rating: '4.9', reviews: '3,100', image: 'assets/honey.jpg',
       madeFrom: '100% Raw Honey - Direct From Forest Bees',
       materials: ['Raw Honey', 'No Sugar Added', 'No Preservative', 'Glass Jar'],
       howMade: 'Step 1: Honey is collected from forest bee hives by local beekeepers. Step 2: It is filtered with cotton cloth only - not heated. Step 3: Packed directly in glass jar. No sugar, no colour, no chemical is added.',
@@ -59,7 +59,7 @@ export class ProductDetails {
       usage: 'Morning: 1 spoon honey in warm water with lemon. Night: 1 spoon honey with warm milk for good sleep.'
     },
     {
-      name: 'Steel Water Bottle - 1L', category: 'Daily Needs', price: 'Rs.499', old: 'Rs.799', rating: '4.9', reviews: '4,500', image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800',
+      name: 'Steel Water Bottle - 1L', category: 'Daily Needs', price: 'Rs.499', old: 'Rs.799', rating: '4.9', reviews: '4,500', image: 'assets/https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800',
       madeFrom: 'Food Grade 304 Stainless Steel',
       materials: ['304 Stainless Steel', 'No Plastic Inside', 'Silicone Cap', 'Double Wall Layer'],
       howMade: 'Step 1: Steel sheet is cut and moulded into bottle shape. Step 2: Double wall layer is made for insulation. Step 3: Polished and tested for leakage. No plastic is used inside, so water never touches plastic.',
@@ -69,7 +69,7 @@ export class ProductDetails {
       usage: 'Carry daily - office, gym, travel. Wash with warm water once a week.'
     },
     {
-      name: 'Cotton Tote Bag', category: 'Daily Needs', price: 'Rs.199', old: 'Rs.299', rating: '4.9', reviews: '2,800', image: 'totebag.jpg',
+      name: 'Cotton Tote Bag', category: 'Daily Needs', price: 'Rs.199', old: 'Rs.299', rating: '4.9', reviews: '2,800', image: 'assets/totebag.jpg',
       madeFrom: '100% Thick Cotton Canvas',
       materials: ['Cotton Canvas', 'Strong Cotton Handles', 'Inside Pocket', 'No Plastic Coating'],
       howMade: 'Step 1: Thick cotton cloth is cut into bag shape. Step 2: Stitched with double stitching by tailors. Step 3: Inside pocket is added. Step 4: Printed with natural dye. No plastic lining is used.',
@@ -79,7 +79,7 @@ export class ProductDetails {
       usage: 'Carry for vegetables, grocery, college, office. Wash in cold water when dirty.'
     },
     {
-      name: 'Organic Brown Rice - 2kg', category: 'Organic Food', price: 'Rs.249', old: 'Rs.349', rating: '4.9', reviews: '1,800', image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800',
+      name: 'Organic Brown Rice - 2kg', category: 'Organic Food', price: 'Rs.249', old: 'Rs.349', rating: '4.9', reviews: '1,800', image: 'assets/https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800',
       madeFrom: '100% Organic Brown Rice - No Pesticide Farm',
       materials: ['Brown Rice', 'No Chemical Fertilizer', 'No Pesticide', 'Sun Dried'],
       howMade: 'Step 1: Rice is grown in farm without any chemical fertilizer or pesticide. Step 2: Cow dung and neem are used as natural fertilizer. Step 3: Rice is dried in sunlight and packed. It is NOT polished like white rice, so all vitamins stay.',
@@ -89,7 +89,7 @@ export class ProductDetails {
       usage: 'Soak rice for 30 min in water, then cook in cooker for 3 whistles. Eat with dal and salad.'
     },
     {
-      name: 'Soy Wax Scented Candle', category: 'Home Essentials', price: 'Rs.399', old: 'Rs.599', rating: '4.9', reviews: '760', image: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=800',
+      name: 'Soy Wax Scented Candle', category: 'Home Essentials', price: 'Rs.399', old: 'Rs.599', rating: '4.9', reviews: '760', image: 'assets/https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=800',
       madeFrom: 'Soy Wax + Cotton Wick + Lavender Essential Oil',
       materials: ['Soyabean Wax', 'Cotton Wick', 'Lavender Oil', 'Glass Jar'],
       howMade: 'Step 1: Wax is taken from soyabean oil. Step 2: Wax is melted and lavender oil is mixed. Step 3: Cotton wick is placed in glass jar. Step 4: Wax is poured and kept to set for 12 hours. Candle is handmade, not machine made.',
@@ -99,7 +99,7 @@ export class ProductDetails {
       usage: 'Light for 1 hour in evening before sleeping. Keep away from kids and curtains.'
     },
     {
-      name: 'Organic Cotton T-Shirt', category: 'Fashion', price: 'Rs.599', old: 'Rs.899', rating: '4.8', reviews: '1,400', image: 'tshirt.jpg',
+      name: 'Organic Cotton T-Shirt', category: 'Fashion', price: 'Rs.599', old: 'Rs.899', rating: '4.8', reviews: '1,400', image: 'assets/tshirt.jpg',
       madeFrom: '100% Organic Cotton - Natural Dye',
       materials: ['Organic Cotton', 'Natural Dye', 'No Polyester', 'No Chemical Colour'],
       howMade: 'Step 1: Cotton is grown without pesticide. Step 2: Cotton is made into thread on handloom. Step 3: Cloth is woven and dyed with natural colours from turmeric and indigo. Step 4: Stitched by local tailors.',
@@ -109,7 +109,7 @@ export class ProductDetails {
       usage: 'Wash in cold water. Dry in shade, not direct sunlight, so colour stays bright.'
     },
     {
-      name: 'Indoor Plants With Stand', category: 'Garden & Plants', price: 'Rs.599', old: 'Rs.899', rating: '4.8', reviews: '1,600', image: 'stand.jpg',
+      name: 'Indoor Plants With Stand', category: 'Garden & Plants', price: 'Rs.599', old: 'Rs.899', rating: '4.8', reviews: '1,600', image: 'assets/stand.jpg',
       madeFrom: 'Live Plants + Bamboo Stand + Clay Pot',
       materials: ['Money Plant', 'Snake Plant', 'Bamboo Stand', 'Clay Pot', 'Cocopeat Soil'],
       howMade: 'Step 1: Plants are grown in nursery for 3 months. Step 2: Planted in clay pot with cocopeat soil. Step 3: Kept on handmade bamboo stand. Step 4: Packed in paper box for delivery - no plastic pot used.',
