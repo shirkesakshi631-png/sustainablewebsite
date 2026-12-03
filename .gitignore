@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
 # Compiled output
@@ -42,3 +43,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+=======
+node_modules
+.env
+>>>>>>> 7bdb1fc7b63bfe5e8735bf34e9d2b5a3403c90a1
